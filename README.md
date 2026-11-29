@@ -99,6 +99,28 @@ Hobbyist star trackers face two primary challenges:
 5. The user selects a saved result from the list.
 6. The system displays the information associated with the selected result.
 
+### Use Case 7
+#### User uploads a photo of a body
+1. The logged-in user opens the Upload page through the UI.
+2. The user selects an image file from their computer.
+3. The user enters the title, the celestial object shown, and the date the photo was taken.
+4. The user submits the photo.
+5. If no file is selected or the file is not a supported image (JPG or PNG), the system shows an error message.
+6. If the title or celestial object is empty, the system shows an error message.
+7. If the date taken is in the future, the system shows an error message.
+8. Otherwise, the system saves the photo under the user's account and confirms that it was uploaded.
+9. The uploaded photo then appears on the Explore page.
+
+### Use Case 8
+#### User browses photos on the Explore page
+1. The logged-in user opens the Explore page through the UI.
+2. The system retrieves all users who have shared photos, along with their photos.
+3. If no one has shared photos yet, the system informs the user that there is nothing to explore yet.
+4. Otherwise, the system displays each user with their photos, newest first. Each photo shows its title, the celestial object shown, and the date it was taken.
+5. The user selects a photo.
+6. The system displays the full-size photo with its details.
+7. If a photo cannot be loaded, the system shows a placeholder and an error message instead of the image.
+
 
 ---
 
