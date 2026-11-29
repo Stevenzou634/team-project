@@ -213,7 +213,19 @@ A registered user and the results they have saved.
 
 ## How to Run
 
-[Instructions for running the program.]
+### Requirements
+- Java 11 or later (JDK)
+- IntelliJ IDEA (recommended) or any IDE with Maven support
+- An internet connection (the app uses the NASA JPL Horizons and Open-Meteo APIs; no API keys are needed)
+
+### Running the app
+1. Clone the repository to your IDE:
+2. Open the project folder in IntelliJ IDEA. It will be detected as a Maven project.
+3. Reload Maven (Maven tool window → Reload) so dependencies are downloaded.
+4. Run `src/main/java/app/Main.java`.
+
+### Running the tests
+Right-click `src/test/java`, and then click **Run 'All Tests'**
 
 ---
 
