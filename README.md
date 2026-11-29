@@ -1,6 +1,6 @@
-# Astronomy Tracking App
+# Azimuth
 
-## Team Information
+## Astronomy Tracking App
 
 ### Team Members
 - James Fu
@@ -128,10 +128,10 @@ Hobbyist star trackers face two primary challenges:
 
 | Team Member | MVP Use Case |
 |-------------|--------------|
-| James Fu | Use Case |
-| Laien Zou | Use Case |
-| Austin Zhang | Use Case |
-| Sachkeerat Chhina | Use Case |
+| James Fu | Search for a celestial object's data using NASA Horizons API and convert it into EphemerisData Object|
+| Laien Zou | Sign up, log in, log out, upload photos and browse the Explore page |
+| Austin Zhang | Save results and observing locations to the user page|
+| Sachkeerat Chhina | Check whether a celestial object is visible from a location |
 
 ---
 
