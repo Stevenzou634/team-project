@@ -52,43 +52,35 @@ Hobbyist star trackers face two primary challenges:
 
 ### Use Case 1
 #### User Sign-up
-1. The user enters a username
-2. The user enters a password twice
-3. If the username exists, the system alerts the user
-4. If the password does not match, the system alerts the user
-5. If the username does not exist and the password matches, the system creates the user but does not log them in.
+1. The user enters a username.
+2. The user enters a password twice.
+3. If the username exists, the system alerts the user.
+4. If the entered passwords do not match, the system alerts the user.
+5. If the username does not exist and the passwords match, the system creates the user but does not log them in.
 
 ### Use Case 2
 #### User Logs in
-1. The user enters a username and password
-2. If the username exists in the system and the passwords match, then the system shows that the user is logged in
-3. If there is no such username, the system alerts the user
-4. If the password doesn’t match the one in the system, the system alerts the user
+1. The user enters a username and password.
+2. If the username exists in the system and the passwords match, then the system shows that the user is logged in.
+3. If there is no such username registered or the password doesn’t match the one in the system, the system alerts the user and does not log them in.
 
 ### Use Case 3
 #### User Logs out
-1. The user logs out through UI
-2. The system shows the user is logged out
+1. The user logs out through UI.
+2. The system shows the user is logged out.
 
 ### Use Case 4
 #### User wants the best time of a selected celestial object for a given location
-1. The user inputs the name of the celestial object they want to observe and specifies a time range and location.
-2. If the celestial object is not recognized or supported, the system alerts the user.
-3. Otherwise, the system retrieves necessary astronomical information about selected object.
-4. The system determines the times within the specified search criteria where the object meets the visibility requirements.
-5. If no suitable viewing opportunities are found, the system informs the user.
-6. Otherwise, the system displays the suggested viewing times.
-
+1. The user selects the celestial object they want to observe (see use case 5) and specifies a time and location.
+2. The system retrieves necessary astronomical information about selected object.
+3. The system displays the relative position of the body to the user at the specified time and location.
 
 ### Use Case 5
-#### User wants celestial objects with the given location and time
-1. The user inputs the location and time at which they want to observe celestial objects.
-2. If the location or time is invalid, the system alerts the user.
-3. Otherwise, the system determines the positions of supported celestial objects relative to the user's location at the specified time.
-4. The system identifies which celestial objects meet the visibility requirements.
-5. If no celestial objects meet the requirements, the system informs the user that none were found.
-6. Otherwise, the system displays a list of visible celestial objects.
-
+#### User wants to find a specific celestial object
+1. The user selects whether they want to find a major or small body.
+2. If the user is searching for a small body, then the system allows the user to input filters to specify their desired object.
+3. The system retrieves astronomical bodies that fit the filters and are supported.
+4. The user selects the desired celestial object (see use case 4).
 
 ### Use Case 6
 #### User interacts with list of results that they saved
@@ -126,12 +118,12 @@ Hobbyist star trackers face two primary challenges:
 
 ## Minimal Viable Product (MVP)
 
-| Team Member | MVP Use Case |
-|-------------|--------------|
-| James Fu | Search for a celestial object's data using NASA Horizons API and convert it into EphemerisData Object|
-| Laien Zou | Sign up, log in, log out, upload photos and browse the Explore page |
-| Austin Zhang | Save results and observing locations to the user page|
-| Sachkeerat Chhina | Check whether a celestial object is visible from a location |
+| Team Member       | MVP Use Case                                                                                                           |
+|-------------------|------------------------------------------------------------------------------------------------------------------------|
+| James Fu          | Search for available objects supported by NASA Horizons API and pass the selected object back to the ephemeris search. |
+| Laien Zou         | Sign up, log in, log out, upload photos and browse the Explore page                                                    |
+| Austin Zhang      | Save results and observing locations to the user page                                                                  |
+| Sachkeerat Chhina | Search for a celestial object's data using NASA Horizons API and convert it into EphemerisData Object                  |
 
 ---
 
