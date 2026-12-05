@@ -253,4 +253,21 @@ Right-click `src/test/java`, and then click **Run 'All Tests'**
 
 ## Notes
 
-[Any additional project information.]
+### Sample data on the Explore page
+The Explore page shows 8 sample posts (`src/main/resources/explore/mock_posts.csv`).
+The posts are shown under our team members' names as sample data; the photos were not taken by us.
+All sample photos are from NASA. NASA images are generally not copyrighted, and we credit each one below.
+
+### Image Credits
+| File | Subject | NASA ID | Credit |
+|------|---------|---------|--------|
+| `sun.jpg` | Sun | GSFC_20171208_Archive_e001435 | NASA Goddard / SDO |
+| `moon.jpg` | Moon | 201408100002HQ | NASA/Bill Ingalls |
+| `mercury.jpg` | Mercury | PIA10197 | NASA/JHUAPL/Carnegie Institution of Washington |
+| `mars.jpg` | Mars | PIA01591 | Steve Lee, Jim Bell, Mike Wolff, and NASA |
+| `jupiter.jpg` | Jupiter and Io | PIA09235 | NASA/JHUAPL/SwRI |
+| `saturn.jpg` | Saturn | PIA14609 | NASA/JPL-Caltech/SSI |
+| `neptune.jpg` | Neptune | PIA02219 | NASA/JPL |
+| `oberon.jpg` | Oberon (moon of Uranus) | PIA00034 | NASA/JPL |
+
+Images are in `src/main/resources/explore/images/`.
