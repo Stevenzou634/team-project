@@ -15,4 +15,10 @@ public interface SavedQueriesInputBoundary {
      * @param index The index of the selected observation.
      */
     void select(int index);
+
+    /**
+     * Saves the selected observation and presents the saved list.
+     */
+    void save(String name, int time, float longitude,
+              float latitude, float azimuth, float altitude);
 }

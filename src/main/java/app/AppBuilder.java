@@ -327,6 +327,7 @@ public class AppBuilder {
 
         savedQueriesView.setSavedQueriesController(savedQueriesController);
         userView.setSavedQueriesController(savedQueriesController);
+        mainView.setSavedQueriesController(savedQueriesController);
 
         return this;
     }

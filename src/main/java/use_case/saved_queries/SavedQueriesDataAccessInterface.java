@@ -10,7 +10,7 @@ public interface SavedQueriesDataAccessInterface {
 
     /**
      * Gets the currently logged-in username.
-     * @return The current username, or null if no user is logged in.
+     * @return The current username.
      */
     String getCurrentUsername();
 
@@ -20,4 +20,10 @@ public interface SavedQueriesDataAccessInterface {
      * @return The list of saved observations.
      */
     List<EphemerisData> getSavedQueries(String username);
+
+    /**
+     * Saves an observation for the current account.
+     * @param result The observation to save.
+     */
+    void saveQueryForCurrentUser(EphemerisData result);
 }
