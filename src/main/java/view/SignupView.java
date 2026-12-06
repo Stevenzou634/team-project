@@ -3,6 +3,7 @@ package view;
 import interface_adapter.signup.SignupController;
 import interface_adapter.signup.SignupState;
 import interface_adapter.signup.SignupViewModel;
+import interface_adapter.DialogController;
 
 import interface_adapter.signup.SignupViewModelListener;
 import javax.swing.*;
@@ -22,6 +23,7 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
     private final JPasswordField passwordInputField = new JPasswordField(15);
     private final JPasswordField repeatPasswordInputField = new JPasswordField(15);
     private SignupController signupController = null;
+    private DialogController dialogController;
 
     private final JButton signUp;
     private final JButton clear;
@@ -181,8 +183,12 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
     @Override
     public void stateChanged() {
         if (signupViewModel.getState().getUsernameError() != null) {
-            JOptionPane.showMessageDialog(this, signupViewModel.getState().getUsernameError());
+            dialogController.showErrorMessage("Sign up", signupViewModel.getState().getUsernameError());
         }
+    }
+
+    public void setDialogController(DialogController dialogController) {
+        this.dialogController = dialogController;
     }
 
     public void setSignupController(SignupController controller) {

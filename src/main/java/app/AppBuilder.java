@@ -6,7 +6,8 @@ import data_access.FilePostDataAccessObject;
 import data_access.FileUserDataAccessObject;
 import data_access.HorizonsEphemerisDataAccessObject;
 import entity.UserFactory;
-import interface_adapter.DialogActivationController;
+import interface_adapter.DialogController;
+import interface_adapter.DialogViewModel;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.ViewSwitchController;
 import interface_adapter.explore.ExploreController;
@@ -59,6 +60,7 @@ import use_case.upload.UploadInteractor;
 import use_case.upload.UploadOutputBoundary;
 import use_case.body_code_search.SearchInteractor;
 import view.ExploreView;
+import view.DialogView;
 import view.LoginView;
 import view.MainView;
 import view.SavedQueriesView;
@@ -205,9 +207,14 @@ public class AppBuilder {
     }
 
     public AppBuilder addDialog() {
-        final DialogActivationController dialogActivationController = new DialogActivationController(searchViewModel);
-        mainView.setDialogActivationController(dialogActivationController);
-        searchView.setDialogActivationController(dialogActivationController);
+        final DialogViewModel dialogViewModel = new DialogViewModel();
+        new DialogView(cardPanel, dialogViewModel);
+        final DialogController dialogController = new DialogController(searchViewModel, dialogViewModel);
+        mainView.setDialogController(dialogController);
+        searchView.setDialogController(dialogController);
+        signupView.setDialogController(dialogController);
+        uploadView.setDialogController(dialogController);
+        exploreView.setDialogController(dialogController);
         return this;
     }
 
@@ -320,6 +327,7 @@ public class AppBuilder {
 
         savedQueriesView.setSavedQueriesController(savedQueriesController);
         userView.setSavedQueriesController(savedQueriesController);
+        mainView.setSavedQueriesController(savedQueriesController);
 
         return this;
     }

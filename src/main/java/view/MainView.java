@@ -1,7 +1,7 @@
 package view;
 
 import entity.EphemerisData;
-import interface_adapter.DialogActivationController;
+import interface_adapter.DialogController;
 import interface_adapter.ViewSwitchController;
 import interface_adapter.get_ephemeris.GetEphemerisController;
 import interface_adapter.get_ephemeris.GetEphemerisState;
@@ -11,6 +11,7 @@ import interface_adapter.logged_in.LoggedInState;
 import interface_adapter.logged_in.LoggedInViewModel;
 import interface_adapter.logged_in.LoggedInViewModelListener;
 import interface_adapter.upload.UploadViewModel;
+import interface_adapter.saved_queries.SavedQueriesController;
 
 import javax.swing.*;
 import javax.swing.text.AbstractDocument;
@@ -49,7 +50,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
     private final JPanel contentPanel = new JPanel();
 
     private ViewSwitchController viewSwitchController;
-    private DialogActivationController dialogActivationController;
+    private DialogController dialogController;
     private ExploreController exploreController;
 
     private final GetEphemerisViewModel ephemerisViewModel;
@@ -69,12 +70,15 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
     private final JTextArea resultsArea = new JTextArea(12, 50);
     private final JButton searchButton = new JButton("Get Ephemeris");
 
+    private final SaveObservationPanel saveObservationPanel;
+
     private GetEphemerisController ephemerisController;
     private String previousSelectedObjectId;
 
     public MainView(LoggedInViewModel loggedInViewModel,
                     GetEphemerisViewModel ephemerisViewModel) {
         this.loggedInViewModel = loggedInViewModel;
+        saveObservationPanel = new SaveObservationPanel(loggedInViewModel);
         this.loggedInViewModel.addListener(this);
 
         // Subscribe to ephemeris result updates.
@@ -132,6 +136,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
 
         ephemerisPanel.add(ephemerisInputPanel, BorderLayout.NORTH);
         ephemerisPanel.add(new JScrollPane(resultsArea), BorderLayout.CENTER);
+        ephemerisPanel.add(saveObservationPanel, BorderLayout.SOUTH);
 
         ephemerisPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         contentPanel.add(ephemerisPanel);
@@ -140,7 +145,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         exploreButton.addActionListener(evt -> exploreController.execute());
         uploadButton.addActionListener(evt -> viewSwitchController.switchTo(UploadViewModel.VIEW_NAME));
         userButton.addActionListener(evt -> viewSwitchController.switchTo(LoggedInViewModel.USER_VIEW_NAME));
-        bodyCodeSearchButton.addActionListener(evt -> dialogActivationController.activateDialog());
+        bodyCodeSearchButton.addActionListener(evt -> dialogController.activateDialog());
 
         // Get Ephemeris search action.
         searchButton.addActionListener(evt -> executeSearch());
@@ -150,6 +155,14 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         this.add(contentPanel, BorderLayout.CENTER);
 
         updateSelectedObject();
+    }
+
+    /**
+     * Connects the saved queries controller to the saving panel.
+     * @param controller The controller used to save observations.
+     */
+    public void setSavedQueriesController(SavedQueriesController controller) {
+        saveObservationPanel.setSavedQueriesController(controller);
     }
 
     public void setGetEphemerisController(GetEphemerisController controller) {
@@ -168,8 +181,8 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         this.viewSwitchController = viewSwitchController;
     }
 
-    public void setDialogActivationController(DialogActivationController dialogActivationController) {
-        this.dialogActivationController = dialogActivationController;
+    public void setDialogController(DialogController dialogController) {
+        this.dialogController = dialogController;
     }
 
     /**
@@ -199,6 +212,8 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         final String objectName =
                 loggedInViewModel.getState().getSelectedObjectName();
 
+        saveObservationPanel.clearIfSearchChanged();
+
         // Clear previous results only when a different object is selected.
         if (!Objects.equals(previousSelectedObjectId, objectId)) {
             resultsArea.setText("");
@@ -222,8 +237,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
                     loggedInViewModel.getState().getSelectedObjectId();
 
             if (objectId == null || objectId.isBlank()) {
-                JOptionPane.showMessageDialog(
-                        this, "Please select a celestial object first.");
+                dialogController.showErrorMessage("Ephemeris", "Please select a celestial object first.");
                 return;
             }
 
@@ -232,6 +246,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
             final ZonedDateTime startTime = startTimeInput.getDateTime();
             final ZonedDateTime endTime = endTimeInput.getDateTime();
 
+            saveObservationPanel.beginSearch(objectId);
             searchButton.setEnabled(false);
             resultsArea.setText("Retrieving ephemeris data...");
 
@@ -249,12 +264,15 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
 
                     try {
                         get();
+                        saveObservationPanel.finishSearch();
                     }
                     catch (InterruptedException ex) {
+                        saveObservationPanel.clear();
                         Thread.currentThread().interrupt();
                         resultsArea.setText("Search interrupted.");
                     }
                     catch (ExecutionException ex) {
+                        saveObservationPanel.clear();
                         resultsArea.setText(
                                 "Error retrieving ephemeris data: "
                                         + ex.getCause().getMessage());
@@ -262,10 +280,9 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
                 }
             }.execute();
         }
-        catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Enter valid coordinates and times.");
+        catch (NumberFormatException | DateTimeParseException ex) {
+            dialogController.showErrorMessage(
+                "Ephemeris", "Enter valid coordinates and times (yyyy-MM-dd HH:mm, UTC).");
         }
     }
 
@@ -276,6 +293,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         final GetEphemerisState state = ephemerisViewModel.getState();
 
         if (state.getEphemerisError() != null) {
+            saveObservationPanel.clear();
             resultsArea.setText(state.getEphemerisError());
             return;
         }
@@ -300,6 +318,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         }
 
         resultsArea.setText(results.toString());
+        saveObservationPanel.setObservations(data);
     }
 
     private static final class CoordinateInput extends JPanel {
