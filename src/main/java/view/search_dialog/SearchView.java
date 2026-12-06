@@ -73,7 +73,16 @@ public class SearchView extends JDialog implements SearchViewModelListener {
         confirmButton.setEnabled(false);
         resultsTable.getSelectionModel().addListSelectionListener(event -> {
             if (!event.getValueIsAdjusting()) {
-                confirmButton.setEnabled(hasConfirmableSelection());
+                boolean canConfirm = hasConfirmableSelection();
+                confirmButton.setEnabled(canConfirm);
+                SearchState currentState = searchViewModel.getState();
+                SearchState nextState = canConfirm
+                        ? currentState.confirming()
+                        : currentState.resultsReady();
+                if (nextState.getLifecycle() != currentState.getLifecycle()) {
+                    searchViewModel.setState(nextState);
+                    searchViewModel.notifyStateChanged();
+                }
             }
         });
 
