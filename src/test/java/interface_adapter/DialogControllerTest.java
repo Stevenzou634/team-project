@@ -1,5 +1,6 @@
 package interface_adapter;
 
+import interface_adapter.body_code_search.SearchModeController;
 import interface_adapter.body_code_search.SearchState;
 import interface_adapter.body_code_search.SearchViewModel;
 import org.junit.jupiter.api.Test;
@@ -51,5 +52,42 @@ class DialogControllerTest {
 
         assertEquals(DialogViewModel.RequestType.IMAGE_SELECTION, received[0].getType());
         assertTrue(received[0].getImageSelectionCallback() != null);
+    }
+
+    @Test
+    void searchDialogLifecycleIsExplicit() {
+        SearchState initial = new SearchState();
+        assertEquals(SearchState.Lifecycle.HIDDEN, initial.getLifecycle());
+
+        SearchState selecting = initial.selectMode(SearchState.SearchModes.SMALL_BODY);
+        assertEquals(SearchState.Lifecycle.SELECTING_SMALL_BODY, selecting.getLifecycle());
+        assertTrue(selecting.getIsDisplayed());
+
+        SearchState searching = selecting.startSearching();
+        assertEquals(SearchState.Lifecycle.SEARCHING, searching.getLifecycle());
+
+        SearchState ready = searching.resultsReady();
+        assertEquals(SearchState.Lifecycle.RESULTS_READY, ready.getLifecycle());
+
+        SearchState confirming = ready.confirming();
+        assertEquals(SearchState.Lifecycle.CONFIRMING, confirming.getLifecycle());
+
+        SearchState failed = searching.searchFailed();
+        assertEquals(SearchState.Lifecycle.SEARCH_FAILED, failed.getLifecycle());
+
+        assertEquals(SearchState.Lifecycle.HIDDEN, confirming.hide().getLifecycle());
+    }
+
+    @Test
+    void searchModeControllerUpdatesSelectingLifecycle() {
+        SearchViewModel viewModel = new SearchViewModel();
+        viewModel.setState(new SearchState(SearchState.SearchModes.MAJOR_BODY, true));
+
+        new SearchModeController(viewModel).selectMode(SearchState.SearchModes.SMALL_BODY);
+
+        assertEquals(SearchState.SearchModes.SMALL_BODY, viewModel.getState().getSearchMode());
+        assertEquals(SearchState.Lifecycle.SELECTING_SMALL_BODY,
+                viewModel.getState().getLifecycle());
+        assertTrue(viewModel.getState().getIsDisplayed());
     }
 }
