@@ -85,11 +85,81 @@ class SavedQueriesInteractorTest {
         runFailureTest(false);
     }
 
+    @Test
+    void saveObservationTest() {
+        final boolean[] listCalled = {false};
+
+        SavedQueriesOutputBoundary presenter = new FailOnUnexpectedPresenter() {
+            @Override
+            public void presentList(SavedQueriesOutputData data) {
+                assertEquals(1, data.getResults().size());
+                assertObservations(data);
+                assertEquals(-1, data.getSelectedIndex());
+                listCalled[0] = true;
+            }
+        };
+
+        SavedQueriesInteractor interactor =
+                new SavedQueriesInteractor(userRepository, presenter);
+
+        interactor.save("Sirius", 1796158800,
+                -79.38f, 43.65f, 145f, 25f);
+
+        assertTrue(listCalled[0], "presentList was not called.");
+        assertEquals(1, userRepository.results.size());
+
+        EphemerisData saved = userRepository.results.get(0);
+
+        assertEquals(sirius.getName(), saved.getName());
+        assertEquals(sirius.getTime(), saved.getTime());
+        assertEquals(sirius.getObservationLocation(),
+                saved.getObservationLocation());
+        assertEquals(sirius.getObservedObjectLocation(),
+                saved.getObservedObjectLocation());
+    }
+
+    @Test
+    void saveFailureTest() {
+        userRepository.writeFailure = true;
+        runSaveFailureTest();
+    }
+
+    @Test
+    void saveWithoutLoginTest() {
+        userRepository.username = null;
+        runSaveFailureTest();
+    }
+
+    /**
+     * Checks that a failed saving operation presents an error.
+     */
+    private void runSaveFailureTest() {
+        final boolean[] errorCalled = {false};
+
+        SavedQueriesOutputBoundary presenter = new FailOnUnexpectedPresenter() {
+            @Override
+            public void presentError(String message) {
+                assertEquals("Could not save observation.", message);
+                errorCalled[0] = true;
+            }
+        };
+
+        SavedQueriesInteractor interactor =
+                new SavedQueriesInteractor(userRepository, presenter);
+
+        interactor.save("Sirius", 1796158800,
+                -79.38f, 43.65f, 145f, 25f);
+
+        assertTrue(errorCalled[0], "presentError was not called.");
+        assertTrue(userRepository.results.isEmpty());
+    }
+
     /**
      * Checks that the list is presented without a selection.
      */
     private void runListTest(boolean selecting, int index) {
         final boolean[] listCalled = {false};
+
         SavedQueriesOutputBoundary presenter = new FailOnUnexpectedPresenter() {
             @Override
             public void presentList(SavedQueriesOutputData data) {
@@ -99,13 +169,16 @@ class SavedQueriesInteractorTest {
             }
         };
 
-        SavedQueriesInteractor interactor = new SavedQueriesInteractor(userRepository, presenter);
+        SavedQueriesInteractor interactor =
+                new SavedQueriesInteractor(userRepository, presenter);
+
         if (selecting) {
             interactor.select(index);
         }
         else {
             interactor.execute();
         }
+
         assertTrue(listCalled[0], "presentList was not called.");
     }
 
@@ -115,15 +188,22 @@ class SavedQueriesInteractorTest {
      */
     private void assertObservations(SavedQueriesOutputData data) {
         assertEquals(userRepository.results.size(), data.getResults().size());
+
         for (int i = 0; i < userRepository.results.size(); i++) {
             EphemerisData expected = userRepository.results.get(i);
-            SavedQueriesOutputData.ObservationData actual = data.getResults().get(i);
+            SavedQueriesOutputData.ObservationData actual =
+                    data.getResults().get(i);
+
             assertEquals(expected.getName(), actual.getName());
             assertEquals(expected.getTime(), actual.getTime());
-            assertEquals(expected.getObservationLocation().get(0).floatValue(), actual.getLongitude());
-            assertEquals(expected.getObservationLocation().get(1).floatValue(), actual.getLatitude());
-            assertEquals(expected.getObservedObjectLocation().get(0).floatValue(), actual.getAzimuth());
-            assertEquals(expected.getObservedObjectLocation().get(1).floatValue(), actual.getAltitude());
+            assertEquals(expected.getObservationLocation().get(0).floatValue(),
+                    actual.getLongitude());
+            assertEquals(expected.getObservationLocation().get(1).floatValue(),
+                    actual.getLatitude());
+            assertEquals(expected.getObservedObjectLocation().get(0).floatValue(),
+                    actual.getAzimuth());
+            assertEquals(expected.getObservedObjectLocation().get(1).floatValue(),
+                    actual.getAltitude());
         }
     }
 
@@ -132,6 +212,7 @@ class SavedQueriesInteractorTest {
      */
     private void runFailureTest(boolean selecting) {
         final boolean[] errorCalled = {false};
+
         SavedQueriesOutputBoundary presenter = new FailOnUnexpectedPresenter() {
             @Override
             public void presentError(String message) {
@@ -140,13 +221,16 @@ class SavedQueriesInteractorTest {
             }
         };
 
-        SavedQueriesInteractor interactor = new SavedQueriesInteractor(userRepository, presenter);
+        SavedQueriesInteractor interactor =
+                new SavedQueriesInteractor(userRepository, presenter);
+
         if (selecting) {
             interactor.select(0);
         }
         else {
             interactor.execute();
         }
+
         assertTrue(errorCalled[0], "presentError was not called.");
     }
 
@@ -155,9 +239,11 @@ class SavedQueriesInteractorTest {
      */
     private static class InMemorySavedQueriesDataAccessObject
             implements SavedQueriesDataAccessInterface {
+
         private String username = "demo";
         private final List<EphemerisData> results = new ArrayList<>();
         private boolean readFailure;
+        private boolean writeFailure;
 
         @Override
         public String getCurrentUsername() {
@@ -167,20 +253,38 @@ class SavedQueriesInteractorTest {
         @Override
         public List<EphemerisData> getSavedQueries(String username) {
             assertEquals(this.username, username);
+
             if (username == null) {
                 throw new IllegalStateException("No logged-in account.");
             }
+
             if (readFailure) {
                 throw new UncheckedIOException(new IOException("Read failed."));
             }
+
             return results;
+        }
+
+        @Override
+        public void saveQueryForCurrentUser(EphemerisData result) {
+            if (username == null) {
+                throw new IllegalStateException("No logged-in account.");
+            }
+
+            if (writeFailure) {
+                throw new UncheckedIOException(new IOException("Write failed."));
+            }
+
+            results.add(result);
         }
     }
 
     /**
      * A presenter that fails on any unexpected call.
      */
-    private static class FailOnUnexpectedPresenter implements SavedQueriesOutputBoundary {
+    private static class FailOnUnexpectedPresenter
+            implements SavedQueriesOutputBoundary {
+
         @Override
         public void presentList(SavedQueriesOutputData data) {
             fail("presentList is unexpected.");
