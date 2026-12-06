@@ -1,7 +1,9 @@
-package view.search_dialog;
+package use_case.body_code_search;
 
 import interface_adapter.body_code_search.SearchState;
 import org.junit.jupiter.api.Test;
+import view.search_dialog.MajorBodySearchView;
+import view.search_dialog.SmallBodySearchView;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
