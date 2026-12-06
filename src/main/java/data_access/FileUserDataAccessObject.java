@@ -167,6 +167,7 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
         return user;
     }
 
+    @Override
     /**
      * Saves an observation to the current account and updates its CSV file.
      * @param result The observation to save.

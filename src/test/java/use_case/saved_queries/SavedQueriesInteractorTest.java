@@ -175,6 +175,11 @@ class SavedQueriesInteractorTest {
             }
             return results;
         }
+
+        @Override
+        public void saveQueryForCurrentUser(EphemerisData result) {
+
+        }
     }
 
     /**
