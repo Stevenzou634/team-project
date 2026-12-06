@@ -1,6 +1,5 @@
 package view;
 
-import entity.EphemerisData;
 import interface_adapter.DialogController;
 import interface_adapter.ViewSwitchController;
 import interface_adapter.get_ephemeris.GetEphemerisController;
@@ -27,8 +26,6 @@ import java.time.ZoneId;
 import java.time.YearMonth;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeParseException;
-import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 
@@ -68,10 +65,8 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
     private final DateTimeSelector endTimeInput =
             new DateTimeSelector(ZonedDateTime.now(systemTimeZone).plusDays(1));
 
-    private final JTextArea resultsArea = new JTextArea(12, 50);
+    private final EphemerisResultsPanel ephemerisResultsPanel;
     private final JButton searchButton = new JButton("Get Ephemeris");
-
-    private final SaveObservationPanel saveObservationPanel;
 
     private GetEphemerisController ephemerisController;
     private String previousSelectedObjectId;
@@ -79,7 +74,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
     public MainView(LoggedInViewModel loggedInViewModel,
                     GetEphemerisViewModel ephemerisViewModel) {
         this.loggedInViewModel = loggedInViewModel;
-        saveObservationPanel = new SaveObservationPanel(loggedInViewModel);
+        ephemerisResultsPanel = new EphemerisResultsPanel(loggedInViewModel);
         this.loggedInViewModel.addListener(this);
 
         // Subscribe to ephemeris result updates.
@@ -130,14 +125,10 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         ephemerisInputPanel.add(inputPanel, BorderLayout.CENTER);
         ephemerisInputPanel.add(searchButton, BorderLayout.SOUTH);
 
-        resultsArea.setEditable(false);
-        resultsArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-
         final JPanel ephemerisPanel = new JPanel(new BorderLayout(10, 10));
 
         ephemerisPanel.add(ephemerisInputPanel, BorderLayout.NORTH);
-        ephemerisPanel.add(new JScrollPane(resultsArea), BorderLayout.CENTER);
-        ephemerisPanel.add(saveObservationPanel, BorderLayout.SOUTH);
+        ephemerisPanel.add(ephemerisResultsPanel, BorderLayout.CENTER);
 
         ephemerisPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         contentPanel.add(ephemerisPanel);
@@ -159,11 +150,11 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
     }
 
     /**
-     * Connects the saved queries controller to the saving panel.
+    * Connects the saved queries controller to the results table.
      * @param controller The controller used to save observations.
      */
     public void setSavedQueriesController(SavedQueriesController controller) {
-        saveObservationPanel.setSavedQueriesController(controller);
+                ephemerisResultsPanel.setSavedQueriesController(controller);
     }
 
     public void setGetEphemerisController(GetEphemerisController controller) {
@@ -213,11 +204,11 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         final String objectName =
                 loggedInViewModel.getState().getSelectedObjectName();
 
-        saveObservationPanel.clearIfSearchChanged();
+        ephemerisResultsPanel.clearIfSearchChanged();
 
         // Clear previous results only when a different object is selected.
         if (!Objects.equals(previousSelectedObjectId, objectId)) {
-            resultsArea.setText("");
+            ephemerisResultsPanel.clear();
             previousSelectedObjectId = objectId;
         }
 
@@ -247,9 +238,9 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
             final ZonedDateTime startTime = startTimeInput.getDateTime();
             final ZonedDateTime endTime = endTimeInput.getDateTime();
 
-            saveObservationPanel.beginSearch(objectId);
+            ephemerisResultsPanel.beginSearch(objectId);
             searchButton.setEnabled(false);
-            resultsArea.setText("Retrieving ephemeris data...");
+            ephemerisResultsPanel.setStatus("Retrieving ephemeris data...");
 
             new SwingWorker<Void, Void>() {
                 @Override
@@ -265,16 +256,16 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
 
                     try {
                         get();
-                        saveObservationPanel.finishSearch();
+                        ephemerisResultsPanel.finishSearch();
                     }
                     catch (InterruptedException ex) {
-                        saveObservationPanel.clear();
+                        ephemerisResultsPanel.clear();
                         Thread.currentThread().interrupt();
-                        resultsArea.setText("Search interrupted.");
+                        ephemerisResultsPanel.setStatus("Search interrupted.");
                     }
                     catch (ExecutionException ex) {
-                        saveObservationPanel.clear();
-                        resultsArea.setText(
+                        ephemerisResultsPanel.clear();
+                        ephemerisResultsPanel.setStatus(
                                 "Error retrieving ephemeris data: "
                                         + ex.getCause().getMessage());
                     }
@@ -294,32 +285,12 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         final GetEphemerisState state = ephemerisViewModel.getState();
 
         if (state.getEphemerisError() != null) {
-            saveObservationPanel.clear();
-            resultsArea.setText(state.getEphemerisError());
+            ephemerisResultsPanel.clear();
+            ephemerisResultsPanel.setStatus(state.getEphemerisError());
             return;
         }
 
-        final List<EphemerisData> data = state.getEphemerisData();
-        final StringBuilder results = new StringBuilder();
-
-        results.append("UTC Time | Azimuth | Altitude\n");
-        results.append("----------------------------------------\n");
-
-        for (EphemerisData observation : data) {
-            final Instant time =
-                    Instant.ofEpochSecond(observation.getTime());
-
-            final float azimuth =
-                    observation.getObservedObjectLocation().get(0);
-
-            final float altitude =
-                    observation.getObservedObjectLocation().get(1);
-
-            results.append(String.format(Locale.US, "%s | %.2f | %.2f\n", time, azimuth, altitude));
-        }
-
-        resultsArea.setText(results.toString());
-        saveObservationPanel.setObservations(data);
+        ephemerisResultsPanel.setObservations(state.getEphemerisData());
     }
 
     private static final class CoordinateInput extends JPanel {
