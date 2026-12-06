@@ -31,4 +31,13 @@ public class SavedQueriesController {
     public void select(int index) {
         interactor.select(index);
     }
+
+    /**
+     * Passes the selected observation to the saved queries use case.
+     */
+    public void save(String name, int time, float longitude,
+                     float latitude, float azimuth, float altitude) {
+        interactor.save(name, time, longitude,
+                latitude, azimuth, altitude);
+    }
 }

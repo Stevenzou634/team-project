@@ -78,4 +78,22 @@ public class SavedQueriesInteractor implements SavedQueriesInputBoundary {
                     new SavedQueriesOutputData(observations, -1));
         }
     }
+
+    /**
+     * Saves the selected observation and opens the updated list.
+     */
+    @Override
+    public void save(String name, int time, float longitude,
+                     float latitude, float azimuth, float altitude) {
+        try {
+            dataAccess.saveQueryForCurrentUser(new EphemerisData(
+                    name, time, longitude, latitude, azimuth, altitude));
+        }
+        catch (IllegalStateException | UncheckedIOException ex) {
+            presenter.presentError("Could not save observation.");
+            return;
+        }
+
+        execute();
+    }
 }
