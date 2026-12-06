@@ -228,7 +228,8 @@ public class AppBuilder {
     public AppBuilder addSearchUseCase() {
         SearchPresenter searchPresenter = new SearchPresenter(searchViewModel);
         SearchController searchController = new SearchController(
-            new SearchInteractor(new HorizonsSearchGateway(new HorizonsCall()), searchPresenter));
+            new SearchInteractor(new HorizonsSearchGateway(new HorizonsCall()), searchPresenter),
+            searchViewModel);
         smallBodySearchView.setSearchController(searchController);
         majorBodySearchView.setSearchController(searchController);
         searchView.setBodySelectionController(new BodySelectionController(loggedInViewModel));
