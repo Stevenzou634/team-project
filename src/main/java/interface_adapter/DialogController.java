@@ -19,13 +19,13 @@ public class DialogController {
 
     public void activateDialog() {
         SearchState currentSearchState = searchViewModel.getState();
-        searchViewModel.setState(new SearchState(currentSearchState.getSearchMode(), true));
+        searchViewModel.setState(currentSearchState.selectMode(currentSearchState.getSearchMode()));
         searchViewModel.notifyStateChanged();
     }
 
     public void deactivateDialog() {
         SearchState currentSearchState = searchViewModel.getState();
-        searchViewModel.setState(new SearchState(currentSearchState.getSearchMode(), false));
+        searchViewModel.setState(currentSearchState.hide());
         searchViewModel.notifyStateChanged();
     }
 
