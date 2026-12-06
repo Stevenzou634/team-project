@@ -3,6 +3,7 @@ package view.search_dialog;
 import interface_adapter.body_code_search.SearchController;
 import interface_adapter.body_code_search.SearchState;
 import interface_adapter.body_code_search.SmallBodySearchViewModel;
+import use_case.body_code_search.BodySearchStrategy;
 import use_case.body_code_search.SearchInputData;
 
 import javax.swing.*;
@@ -87,12 +88,10 @@ public class SmallBodySearchView extends JPanel implements BodySearchStrategy {
 		}
 	}
 
-	@Override
 	public SearchState.SearchModes getSearchMode() {
 		return SearchState.SearchModes.SMALL_BODY;
 	}
 
-	@Override
 	public String getViewName() {
 		return SmallBodySearchViewModel.VIEW_NAME;
 	}

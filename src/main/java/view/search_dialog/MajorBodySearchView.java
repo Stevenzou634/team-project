@@ -3,6 +3,7 @@ package view.search_dialog;
 import interface_adapter.body_code_search.MajorBodySearchViewModel;
 import interface_adapter.body_code_search.SearchController;
 import interface_adapter.body_code_search.SearchState;
+import use_case.body_code_search.BodySearchStrategy;
 import use_case.body_code_search.SearchInputData;
 
 import javax.swing.*;
@@ -35,12 +36,10 @@ public class MajorBodySearchView extends JPanel implements BodySearchStrategy {
         this.searchController = searchController;
     }
 
-    @Override
     public SearchState.SearchModes getSearchMode() {
         return SearchState.SearchModes.MAJOR_BODY;
     }
 
-    @Override
     public String getViewName() {
         return MajorBodySearchViewModel.VIEW_NAME;
     }

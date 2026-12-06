@@ -6,6 +6,7 @@ import interface_adapter.body_code_search.SearchState;
 import interface_adapter.body_code_search.SearchModeController;
 import interface_adapter.body_code_search.SearchViewModel;
 import interface_adapter.body_code_search.SearchViewModelListener;
+import use_case.body_code_search.BodySearchStrategy;
 import use_case.body_code_search.SearchOutputData;
 
 import javax.swing.*;
@@ -24,6 +25,8 @@ public class SearchView extends JDialog implements SearchViewModelListener {
 
     private final SearchViewModel searchViewModel;
     private final Map<SearchState.SearchModes, BodySearchStrategy> searchStrategies =
+            new EnumMap<>(SearchState.SearchModes.class);
+    private final Map<SearchState.SearchModes, String> searchViewNames =
             new EnumMap<>(SearchState.SearchModes.class);
 
     private final CardLayout searchSettingsCardLayout = new CardLayout();
@@ -55,6 +58,8 @@ public class SearchView extends JDialog implements SearchViewModelListener {
 
         searchStrategies.put(majorBodySearchView.getSearchMode(), majorBodySearchView);
         searchStrategies.put(smallBodySearchView.getSearchMode(), smallBodySearchView);
+        searchViewNames.put(majorBodySearchView.getSearchMode(), majorBodySearchView.getViewName());
+        searchViewNames.put(smallBodySearchView.getSearchMode(), smallBodySearchView.getViewName());
 
         this.setTitle("Celestial Body Search");
         this.setMinimumSize(new Dimension(MINIMUM_WIDTH, MINIMUM_HEIGHT));
@@ -132,7 +137,8 @@ public class SearchView extends JDialog implements SearchViewModelListener {
             throw new IllegalStateException("No search strategy registered for " + currentState.getSearchMode());
         }
 
-        searchSettingsCardLayout.show(searchSettingsCard, activeStrategy.getViewName());
+        searchSettingsCardLayout.show(searchSettingsCard,
+                searchViewNames.get(currentState.getSearchMode()));
         majorToggle.setSelected(currentState.getSearchMode() == SearchState.SearchModes.MAJOR_BODY);
         smallToggle.setSelected(currentState.getSearchMode() == SearchState.SearchModes.SMALL_BODY);
         renderSearchResults(searchViewModel.getSearchOutputData());
