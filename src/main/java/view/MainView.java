@@ -1,6 +1,7 @@
 package view;
 
 import entity.EphemerisData;
+import interface_adapter.DialogController;
 import interface_adapter.ViewSwitchController;
 import interface_adapter.get_ephemeris.GetEphemerisController;
 import interface_adapter.get_ephemeris.GetEphemerisState;
@@ -44,10 +45,12 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
     private final JLabel username = new JLabel();
     private final JButton exploreButton = new JButton("Explore");
     private final JButton uploadButton = new JButton("Upload");
+    private final JButton bodyCodeSearchButton = new JButton("Body Code Search");
     private final JButton userButton = new JButton("User");
     private final JPanel contentPanel = new JPanel();
 
     private ViewSwitchController viewSwitchController;
+    private DialogController dialogController;
     private ExploreController exploreController;
 
     private final GetEphemerisViewModel ephemerisViewModel;
@@ -99,8 +102,11 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         // Get Ephemeris input fields.
         final JPanel inputPanel = new JPanel(new GridLayout(5, 2, 5, 5));
 
-        inputPanel.add(new JLabel("Selected Celestial Object:"));
-        inputPanel.add(selectedObjectLabel);
+        inputPanel.add(new JLabel("Selected Body:"));
+        final JPanel selectedBodyPanel = new JPanel(new BorderLayout(5, 0));
+        selectedBodyPanel.add(selectedObjectLabel, BorderLayout.CENTER);
+        selectedBodyPanel.add(bodyCodeSearchButton, BorderLayout.EAST);
+        inputPanel.add(selectedBodyPanel);
 
         inputPanel.add(new JLabel("Longitude:"));
         inputPanel.add(longitudeInputField);
@@ -135,6 +141,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         exploreButton.addActionListener(evt -> exploreController.execute());
         uploadButton.addActionListener(evt -> viewSwitchController.switchTo(UploadViewModel.VIEW_NAME));
         userButton.addActionListener(evt -> viewSwitchController.switchTo(LoggedInViewModel.USER_VIEW_NAME));
+        bodyCodeSearchButton.addActionListener(evt -> dialogController.activateDialog());
 
         // Get Ephemeris search action.
         searchButton.addActionListener(evt -> executeSearch());
@@ -168,6 +175,10 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
 
     public void setViewSwitchController(ViewSwitchController viewSwitchController) {
         this.viewSwitchController = viewSwitchController;
+    }
+
+    public void setDialogController(DialogController dialogController) {
+        this.dialogController = dialogController;
     }
 
     /**
@@ -222,9 +233,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
                     loggedInViewModel.getState().getSelectedObjectId();
 
             if (objectId == null || objectId.isBlank()) {
-                saveObservationPanel.clear();
-                JOptionPane.showMessageDialog(
-                        this, "Please select a celestial object first.");
+                dialogController.showErrorMessage("Ephemeris", "Please select a celestial object first.");
                 return;
             }
 
@@ -277,10 +286,8 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
             }.execute();
         }
         catch (NumberFormatException | DateTimeParseException ex) {
-            saveObservationPanel.clear();
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Enter valid coordinates and times (yyyy-MM-dd HH:mm, UTC).");
+            dialogController.showErrorMessage(
+                "Ephemeris", "Enter valid coordinates and times (yyyy-MM-dd HH:mm, UTC).");
         }
     }
 

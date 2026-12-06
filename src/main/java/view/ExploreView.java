@@ -1,6 +1,7 @@
 package view;
 
 import interface_adapter.ViewSwitchController;
+import interface_adapter.DialogController;
 import interface_adapter.explore.ExploreState;
 import interface_adapter.explore.ExploreViewModel;
 import interface_adapter.explore.ExploreViewModelListener;
@@ -31,6 +32,7 @@ public class ExploreView extends JPanel implements ExploreViewModelListener {
     private final JPanel contentPanel = new JPanel();
 
     private ViewSwitchController viewSwitchController;
+    private DialogController dialogController;
 
     /**
      * Creates an ExploreView with given view model.
@@ -152,8 +154,7 @@ public class ExploreView extends JPanel implements ExploreViewModelListener {
         card.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent evt) {
-                new PhotoDetailDialog(SwingUtilities.getWindowAncestor(ExploreView.this), photo)
-                        .setVisible(true);
+                dialogController.showPhotoDetails(photo);
             }
         });
         return card;
@@ -165,5 +166,9 @@ public class ExploreView extends JPanel implements ExploreViewModelListener {
      */
     public void setViewSwitchController(ViewSwitchController viewSwitchController) {
         this.viewSwitchController = viewSwitchController;
+    }
+
+    public void setDialogController(DialogController dialogController) {
+        this.dialogController = dialogController;
     }
 }
