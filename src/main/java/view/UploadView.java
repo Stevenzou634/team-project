@@ -1,6 +1,7 @@
 package view;
 
 import interface_adapter.ViewSwitchController;
+import interface_adapter.DialogController;
 import interface_adapter.logged_in.LoggedInViewModel;
 import interface_adapter.upload.UploadController;
 import interface_adapter.upload.UploadState;
@@ -11,7 +12,6 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -35,6 +35,7 @@ public class UploadView extends JPanel implements UploadViewModelListener {
     private final JTextField dateTakenInputField = new JTextField(FIELD_WIDTH);
 
     private UploadController uploadController;
+    private DialogController dialogController;
     private ViewSwitchController viewSwitchController;
 
     /**
@@ -105,14 +106,12 @@ public class UploadView extends JPanel implements UploadViewModelListener {
      * Opens a file chooser that only shows JPG and PNG images, and stores the chosen file in the state.
      */
     private void chooseImage() {
-        final JFileChooser chooser = new JFileChooser();
-        chooser.setFileFilter(new FileNameExtensionFilter("Images (JPG, PNG)", "jpg", "jpeg", "png"));
-        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-            final File file = chooser.getSelectedFile();
+        dialogController.requestImageSelection(imagePath -> {
+            final File file = new File(imagePath);
             uploadViewModel.getState().setImagePath(file.getAbsolutePath());
             selectedImageLabel.setText(file.getName());
             showPreview(file);
-        }
+        });
     }
 
     /**
@@ -167,12 +166,12 @@ public class UploadView extends JPanel implements UploadViewModelListener {
     public void stateChanged() {
         final UploadState state = uploadViewModel.getState();
         if (state.getError() != null) {
-            JOptionPane.showMessageDialog(this, state.getError());
+            dialogController.showErrorMessage("Upload", state.getError());
             // Clear the error so it isn't shown again on the next update.
             state.setError(null);
         }
         if (state.getSuccessMessage() != null) {
-            JOptionPane.showMessageDialog(this, state.getSuccessMessage());
+            dialogController.showInformationMessage("Upload", state.getSuccessMessage());
             state.setSuccessMessage(null);
             // The presenter replaced the state with an empty one; show it in the fields.
             selectedImageLabel.setText(UploadViewModel.NO_IMAGE_LABEL);
@@ -189,6 +188,10 @@ public class UploadView extends JPanel implements UploadViewModelListener {
      */
     public void setUploadController(UploadController uploadController) {
         this.uploadController = uploadController;
+    }
+
+    public void setDialogController(DialogController dialogController) {
+        this.dialogController = dialogController;
     }
 
     /**

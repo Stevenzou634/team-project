@@ -1,6 +1,6 @@
 package view.search_dialog;
 
-import interface_adapter.DialogActivationController;
+import interface_adapter.DialogController;
 import interface_adapter.body_code_search.BodySelectionController;
 import interface_adapter.body_code_search.MajorBodySearchViewModel;
 import interface_adapter.body_code_search.SearchState;
@@ -39,7 +39,7 @@ public class SearchView extends JDialog implements SearchViewModelListener {
 
     private final JToggleButton majorToggle = new JToggleButton("Major Body");
     private final JToggleButton smallToggle = new JToggleButton("Small Body");
-    private DialogActivationController dialogActivationController;
+    private DialogController dialogController;
     private BodySelectionController bodySelectionController;
     private SearchOutputData renderedOutputData;
 
@@ -109,8 +109,8 @@ public class SearchView extends JDialog implements SearchViewModelListener {
     }
 
     /** Supplies the controller used to hide the dialog without committing a selection. */
-    public void setDialogActivationController(DialogActivationController dialogActivationController) {
-        this.dialogActivationController = dialogActivationController;
+    public void setDialogController(DialogController dialogController) {
+        this.dialogController = dialogController;
     }
 
     /** Supplies the controller that commits a selected result to main-view state. */
@@ -214,9 +214,9 @@ public class SearchView extends JDialog implements SearchViewModelListener {
 
     /** Hides the dialog without changing the committed body selection. */
     private void closeWithoutSelection() {
-        if (dialogActivationController == null) {
-            throw new IllegalStateException("DialogActivationController has not been set");
+        if (dialogController == null) {
+            throw new IllegalStateException("DialogController has not been set");
         }
-        dialogActivationController.deactivateDialog();
+        dialogController.deactivateDialog();
     }
 }
