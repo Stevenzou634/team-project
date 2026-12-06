@@ -22,6 +22,7 @@ public class SaveObservationPanel extends JPanel {
     private SavedQueriesController controller;
     private String searchUsername;
     private String searchObjectId;
+    private String searchObjectName;
     private boolean searching;
 
     /**
@@ -57,6 +58,7 @@ public class SaveObservationPanel extends JPanel {
         clear();
         searchUsername = loggedInViewModel.getState().getUsername();
         searchObjectId = objectId;
+        searchObjectName = loggedInViewModel.getState().getSelectedObjectName();
         searching = true;
     }
 
@@ -82,12 +84,14 @@ public class SaveObservationPanel extends JPanel {
     }
 
     private void addObservation(EphemerisData observation) {
-        JLabel label = new JLabel(observation.getName() + " | "
+        final String name = searchObjectName == null || searchObjectName.isBlank()
+                ? observation.getName() : searchObjectName;
+        JLabel label = new JLabel(name + " | "
                 + Instant.ofEpochSecond(observation.getTime()));
         JButton saveButton = new JButton("Save");
         saveButton.addActionListener(evt -> {
             if (canSave() && saveButtons.contains(saveButton)) {
-                saveObservation(observation);
+                saveObservation(observation, name);
             }
         });
         saveButtons.add(saveButton);
@@ -125,6 +129,7 @@ public class SaveObservationPanel extends JPanel {
     public void clear() {
         searchUsername = null;
         searchObjectId = null;
+        searchObjectName = null;
         searching = false;
         removeRows();
         setVisible(false);
@@ -159,10 +164,10 @@ public class SaveObservationPanel extends JPanel {
         }
     }
 
-    private void saveObservation(EphemerisData observation) {
+    private void saveObservation(EphemerisData observation, String name) {
         List<Float> location = observation.getObservationLocation();
         List<Float> position = observation.getObservedObjectLocation();
-        controller.save(observation.getName(), observation.getTime(),
+        controller.save(name, observation.getTime(),
                 location.get(0), location.get(1),
                 position.get(0), position.get(1));
     }
