@@ -1,8 +1,10 @@
 package interface_adapter;
 
-import interface_adapter.body_code_search.SearchModeController;
+import interface_adapter.body_code_search.BodySelectionController;
+import interface_adapter.body_code_search.SearchDialogController;
 import interface_adapter.body_code_search.SearchState;
 import interface_adapter.body_code_search.SearchViewModel;
+import interface_adapter.logged_in.LoggedInViewModel;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -79,15 +81,35 @@ class DialogControllerTest {
     }
 
     @Test
-    void searchModeControllerUpdatesSelectingLifecycle() {
+    void searchDialogControllerUpdatesSelectingLifecycle() {
         SearchViewModel viewModel = new SearchViewModel();
         viewModel.setState(new SearchState(SearchState.SearchModes.MAJOR_BODY, true));
 
-        new SearchModeController(viewModel).selectMode(SearchState.SearchModes.SMALL_BODY);
+        new SearchDialogController(viewModel,
+                new BodySelectionController(new LoggedInViewModel()))
+                .selectMode(SearchState.SearchModes.SMALL_BODY);
 
         assertEquals(SearchState.SearchModes.SMALL_BODY, viewModel.getState().getSearchMode());
         assertEquals(SearchState.Lifecycle.SELECTING_SMALL_BODY,
                 viewModel.getState().getLifecycle());
         assertTrue(viewModel.getState().getIsDisplayed());
+    }
+
+    @Test
+    void searchDialogControllerCoordinatesSelectionAndClose() {
+        SearchViewModel searchViewModel = new SearchViewModel();
+        searchViewModel.setState(new SearchState(SearchState.SearchModes.MAJOR_BODY, true));
+        LoggedInViewModel loggedInViewModel = new LoggedInViewModel();
+        SearchDialogController controller = new SearchDialogController(searchViewModel,
+                new BodySelectionController(loggedInViewModel));
+
+        controller.updateSelectionState(true);
+        assertEquals(SearchState.Lifecycle.CONFIRMING, searchViewModel.getState().getLifecycle());
+
+        controller.confirmSelection("123", "Test Body");
+
+        assertFalse(searchViewModel.getState().getIsDisplayed());
+        assertEquals("123", loggedInViewModel.getState().getSelectedObjectId());
+        assertEquals("Test Body", loggedInViewModel.getState().getSelectedObjectName());
     }
 }
