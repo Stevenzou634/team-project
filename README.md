@@ -70,17 +70,18 @@ Hobbyist star trackers face two primary challenges:
 2. The system shows the user is logged out.
 
 ### Use Case 4
-#### User wants the best time of a selected celestial object for a given location
-1. The user selects the celestial object they want to observe (see use case 5) and specifies a time and location.
-2. The system retrieves necessary astronomical information about selected object.
-3. The system displays the relative position of the body to the user at the specified time and location.
+#### User wants to know where to look in the sky for a selected celestial object from a given location during a specified time period.
+1. The user selects a celestial object (see Use Case 5) and enters their observation location, start time, and end time.
+2. The system validates the inputs and retrieves hourly ephemeris data for the selected object using NASA's Horizons API.
+3. The system displays the object's position at each observation time, including its azimuth (direction) and altitude (height relative to the horizon).
+4. If the inputs are invalid or no ephemeris data is available, the system displays an appropriate error message.
 
 ### Use Case 5
-#### User wants to find a specific celestial object
-1. The user selects whether they want to find a major or small body.
-2. If the user is searching for a small body, then the system allows the user to input filters to specify their desired object.
-3. The system retrieves astronomical bodies that fit the filters and are supported.
-4. The user selects the desired celestial object (see use case 4).
+#### User wants to find and select a specific celestial object to observe.
+1. The user chooses whether to search for a major body (e.g., a planet) or a small body (e.g., an asteroid).
+2. The user enters a search query or applies available filters to identify the desired celestial object.
+3. The system searches NASA's Horizons database and displays matching supported celestial objects, including their names and identifiers.
+4. The user selects and confirms a celestial object, which becomes the selected body for use case 4.
 
 ### Use Case 6
 #### User interacts with list of results that they saved
