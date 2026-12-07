@@ -39,7 +39,7 @@ public class SmallBodySearchView extends JPanel implements BodySearchStrategy {
 		validationMessage.setForeground(new Color(170, 35, 35));
 		validationMessage.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
 
-		JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+		JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
 		actions.add(addFilterButton);
 		actions.add(searchButton);
 
@@ -162,7 +162,7 @@ public class SmallBodySearchView extends JPanel implements BodySearchStrategy {
 				new EnumMap<>(SearchInputData.ComparisonTypes.class);
 
 		private FilterRow() {
-			this.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 5));
+			this.setLayout(new BorderLayout(5, 0));
 			parameterSelector.setRenderer(new DefaultListCellRenderer() {
 				@Override
 				public Component getListCellRendererComponent(JList<?> list, Object value, int index,
@@ -186,14 +186,23 @@ public class SmallBodySearchView extends JPanel implements BodySearchStrategy {
 			valueField.setToolTipText("Numeric value");
 			removeButton.addActionListener(event -> removeFilterRow(this));
 
-			JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
-			controls.add(parameterSelector);
+			JPanel leadingControls = new JPanel(new FlowLayout(FlowLayout.LEFT, 4, 0));
+			leadingControls.add(parameterSelector);
 			for (JToggleButton button : comparisonButtons.values()) {
-				controls.add(button);
+				leadingControls.add(button);
 			}
-			controls.add(valueField);
-			controls.add(removeButton);
-			this.add(controls);
+			this.add(leadingControls, BorderLayout.WEST);
+			this.add(valueField, BorderLayout.CENTER);
+			this.add(removeButton, BorderLayout.EAST);
+
+			int controlHeight = Math.max(parameterSelector.getPreferredSize().height,
+					removeButton.getPreferredSize().height);
+				Dimension preferredFieldSize = valueField.getPreferredSize();
+				valueField.setPreferredSize(new Dimension(preferredFieldSize.width, controlHeight));
+				valueField.setMinimumSize(new Dimension(0, controlHeight));
+				valueField.setMaximumSize(new Dimension(Integer.MAX_VALUE, controlHeight));
+			Dimension preferredRowSize = getPreferredSize();
+			setMaximumSize(new Dimension(Integer.MAX_VALUE, preferredRowSize.height));
 		}
 
 		private SearchInputData.Filter readFilter() {
