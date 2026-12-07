@@ -15,6 +15,7 @@ public class
 InMemoryPostDataAccessObject implements UploadDataAccessInterface,
         ExploreDataAccessInterface {
 
+    /** The posts. */
     private final List<Post> posts = new ArrayList<>();
 
     /**
@@ -22,7 +23,7 @@ InMemoryPostDataAccessObject implements UploadDataAccessInterface,
      * @param post The post to save.
      */
     @Override
-    public void save(Post post) {
+    public void save(final Post post) {
         posts.add(post);
     }
 

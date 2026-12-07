@@ -5,14 +5,22 @@ package use_case.signup;
  */
 public class SignupOutputData {
 
+    /** The username. */
     private final String username;
 
-    public SignupOutputData(String username) {
-        this.username = username;
+    /**
+     * Creates a signup output data instance.
+     * @param providedUsername the username
+     */
+    public SignupOutputData(final String providedUsername) {
+        this.username = providedUsername;
     }
 
+    /**
+     * Returns the username.
+     * @return the username
+     */
     public String getUsername() {
         return username;
     }
-
 }

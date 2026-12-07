@@ -9,17 +9,30 @@ import java.util.List;
  */
 public class GetEphemerisInteractor implements GetEphemerisInputBoundary {
 
+    /** The data access. */
     private final CelestialPositionDataAccessInterface dataAccess;
+    /** The output boundary. */
     private final GetEphemerisOutputBoundary outputBoundary;
 
-    public GetEphemerisInteractor(CelestialPositionDataAccessInterface dataAccess,
-                                  GetEphemerisOutputBoundary outputBoundary) {
-        this.dataAccess = dataAccess;
-        this.outputBoundary = outputBoundary;
+    /**
+     * Creates a get ephemeris interactor instance.
+     * @param providedDataAccess the data access
+     * @param providedOutputBoundary the output boundary
+     */
+    public GetEphemerisInteractor(final CelestialPositionDataAccessInterface
+            providedDataAccess,
+                                  final GetEphemerisOutputBoundary
+                                          providedOutputBoundary) {
+        this.dataAccess = providedDataAccess;
+        this.outputBoundary = providedOutputBoundary;
     }
 
+    /**
+     * Execute.
+     * @param inputData the input data
+     */
     @Override
-    public void execute(GetEphemerisInputData inputData) {
+    public void execute(final GetEphemerisInputData inputData) {
         if (inputData == null) {
             outputBoundary.prepareFailView("Invalid input data.");
             return;
@@ -53,7 +66,8 @@ public class GetEphemerisInteractor implements GetEphemerisInputBoundary {
                 inputData.getEndTime()
             );
         } catch (RuntimeException exception) {
-            outputBoundary.prepareFailView("Unable to retrieve ephemeris data.");
+            outputBoundary.prepareFailView(
+                    "Unable to retrieve ephemeris data.");
             return;
         }
 

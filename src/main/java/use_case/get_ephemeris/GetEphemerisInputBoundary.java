@@ -1,7 +1,8 @@
 package use_case.get_ephemeris;
 
 /**
- * Input Boundary for actions which are related to finding the ephemeris data of a celestial object.
+ * Input Boundary for actions which are related to finding the ephemeris data of
+ * a celestial object.
  */
 public interface GetEphemerisInputBoundary {
 

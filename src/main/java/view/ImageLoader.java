@@ -10,24 +10,31 @@ import java.net.URL;
 
 /**
  * Loads images for the Explore page.
- * An image path is either a resource path (for mock posts) or a file path (for uploaded posts).
+ * An image path is either a resource path (for mock posts) or a file path (for
+ * uploaded posts).
  */
 final class ImageLoader {
 
-    private static final String PLACEHOLDER_RESOURCE = "/explore/images/placeholder.png";
+    /** The placeholder resource. */
+    private static final String PLACEHOLDER_RESOURCE =
+            "/explore/images/placeholder.png";
+    /** The placeholder color. */
     private static final Color PLACEHOLDER_COLOR = new Color(200, 200, 200);
+    /** The placeholder width. */
     private static final int PLACEHOLDER_WIDTH = 400;
+    /** The placeholder height. */
     private static final int PLACEHOLDER_HEIGHT = 300;
 
     private ImageLoader() {
     }
 
     /**
-     * Loads the image at the given path, first as a resource and then as a file.
+     * Loads the image at the given path, first as a resource and then as a
+     * file.
      * @param path The resource path or file path of the image.
      * @return The image, or null if it cannot be found or read.
      */
-    static BufferedImage load(String path) {
+    static BufferedImage load(final String path) {
         if (path == null || path.isEmpty()) {
             return null;
         }
@@ -40,8 +47,7 @@ final class ImageLoader {
             if (file.isFile()) {
                 return ImageIO.read(file);
             }
-        }
-        catch (IOException ex) {
+        } catch (IOException ex) {
             return null;
         }
         return null;
@@ -49,7 +55,8 @@ final class ImageLoader {
 
     /**
      * Gets the placeholder shown when a photo cannot be loaded.
-     * Uses the placeholder image in the resources, or a plain grey box if it is missing.
+     * Uses the placeholder image in the resources, or a plain grey box if it is
+     * missing.
      * @return The placeholder image.
      */
     static BufferedImage placeholder() {
@@ -57,7 +64,8 @@ final class ImageLoader {
         if (image != null) {
             return image;
         }
-        final BufferedImage box = new BufferedImage(PLACEHOLDER_WIDTH, PLACEHOLDER_HEIGHT,
+        final BufferedImage box = new BufferedImage(PLACEHOLDER_WIDTH,
+                PLACEHOLDER_HEIGHT,
                 BufferedImage.TYPE_INT_RGB);
         final Graphics2D graphics = box.createGraphics();
         graphics.setColor(PLACEHOLDER_COLOR);

@@ -13,20 +13,33 @@ import use_case.logout.LogoutOutputData;
  */
 public class LogoutPresenter implements LogoutOutputBoundary {
 
+    /** The logged in view model. */
     private final LoggedInViewModel loggedInViewModel;
+    /** The view manager model. */
     private final ViewManagerModel viewManagerModel;
+    /** The login view model. */
     private final LoginViewModel loginViewModel;
 
-    public LogoutPresenter(ViewManagerModel viewManagerModel,
-                           LoggedInViewModel loggedInViewModel,
-                           LoginViewModel loginViewModel) {
-        this.viewManagerModel = viewManagerModel;
-        this.loggedInViewModel = loggedInViewModel;
-        this.loginViewModel = loginViewModel;
+    /**
+     * Creates a logout presenter instance.
+     * @param providedViewManagerModel the view manager model
+     * @param providedLoggedInViewModel the logged in view model
+     * @param providedLoginViewModel the login view model
+     */
+    public LogoutPresenter(final ViewManagerModel providedViewManagerModel,
+                           final LoggedInViewModel providedLoggedInViewModel,
+                           final LoginViewModel providedLoginViewModel) {
+        this.viewManagerModel = providedViewManagerModel;
+        this.loggedInViewModel = providedLoggedInViewModel;
+        this.loginViewModel = providedLoginViewModel;
     }
 
+    /**
+     * Prepare success view.
+     * @param response the response
+     */
     @Override
-    public void prepareSuccessView(LogoutOutputData response) {
+    public void prepareSuccessView(final LogoutOutputData response) {
         // Clear the logged-in user from the main view.
         final LoggedInState loggedInState = loggedInViewModel.getState();
         loggedInState.setUsername("");

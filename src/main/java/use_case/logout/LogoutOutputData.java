@@ -5,12 +5,21 @@ package use_case.logout;
  */
 public class LogoutOutputData {
 
+    /** The username. */
     private final String username;
 
-    public LogoutOutputData(String username) {
-        this.username = username;
+    /**
+     * Creates a logout output data instance.
+     * @param providedUsername the username
+     */
+    public LogoutOutputData(final String providedUsername) {
+        this.username = providedUsername;
     }
 
+    /**
+     * Returns the username.
+     * @return the username
+     */
     public String getUsername() {
         return username;
     }

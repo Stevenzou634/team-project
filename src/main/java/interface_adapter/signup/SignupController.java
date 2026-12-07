@@ -8,10 +8,17 @@ import use_case.signup.SignupInputData;
  */
 public class SignupController {
 
+    /** The user signup use case interactor. */
     private final SignupInputBoundary userSignupUseCaseInteractor;
 
-    public SignupController(SignupInputBoundary userSignupUseCaseInteractor) {
-        this.userSignupUseCaseInteractor = userSignupUseCaseInteractor;
+    /**
+     * Creates a signup controller instance.
+     * @param providedUserSignupUseCaseInteractor the user signup use case
+     * interactor
+     */
+    public SignupController(final SignupInputBoundary
+            providedUserSignupUseCaseInteractor) {
+        this.userSignupUseCaseInteractor = providedUserSignupUseCaseInteractor;
     }
 
     /**
@@ -20,7 +27,8 @@ public class SignupController {
      * @param password1 the password
      * @param password2 the password repeated
      */
-    public void execute(String username, String password1, String password2) {
+    public void execute(final String username, final String password1,
+            final String password2) {
         final SignupInputData signupInputData = new SignupInputData(
                 username, password1, password2);
 

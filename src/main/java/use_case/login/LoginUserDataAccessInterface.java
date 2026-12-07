@@ -27,7 +27,15 @@ public interface LoginUserDataAccessInterface {
      */
     User get(String username);
 
+    /**
+     * Updates the current username.
+     * @param name the name
+     */
     void setCurrentUsername(String name);
 
+    /**
+     * Returns the current username.
+     * @return the current username
+     */
     String getCurrentUsername();
 }

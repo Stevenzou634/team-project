@@ -10,12 +10,22 @@ import java.util.List;
  */
 public class GetEphemerisOutputData {
 
+    /** The ephemeris data. */
     private final List<EphemerisData> ephemerisData;
 
-    public GetEphemerisOutputData(List<EphemerisData> ephemerisData) {
-        this.ephemerisData = new ArrayList<>(ephemerisData);
+    /**
+     * Creates a get ephemeris output data instance.
+     * @param providedEphemerisData the ephemeris data
+     */
+    public GetEphemerisOutputData(final List<EphemerisData>
+            providedEphemerisData) {
+        this.ephemerisData = new ArrayList<>(providedEphemerisData);
     }
 
+    /**
+     * Returns the ephemeris data.
+     * @return the ephemeris data
+     */
     public List<EphemerisData> getEphemerisData() {
         return new ArrayList<>(ephemerisData);
     }

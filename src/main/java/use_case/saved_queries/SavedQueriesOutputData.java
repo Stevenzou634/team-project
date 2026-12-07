@@ -8,19 +8,22 @@ import java.util.Collections;
  * Contains the saved observations and the index of the selected observation.
  */
 public class SavedQueriesOutputData {
+    /** The results. */
     private final List<ObservationData> results;
+    /** The selected index. */
     private final int selectedIndex;
 
     /**
      * Creates a SavedQueriesOutputData with the given results and index.
-     * @param results The list of saved observations.
-     * @param selectedIndex The selected index, or -1 if nothing is selected.
+     * @param providedResults The list of saved observations.
+     * @param providedSelectedIndex The selected index, or -1 if nothing is
+     * selected.
      */
-    public SavedQueriesOutputData(List<ObservationData> results,
-                                  int selectedIndex) {
+    public SavedQueriesOutputData(final List<ObservationData> providedResults,
+                                  final int providedSelectedIndex) {
         this.results = Collections.unmodifiableList(
-                new ArrayList<>(results));
-        this.selectedIndex = selectedIndex;
+                new ArrayList<>(providedResults));
+        this.selectedIndex = providedSelectedIndex;
     }
 
     /**
@@ -30,7 +33,6 @@ public class SavedQueriesOutputData {
     public List<ObservationData> getResults() {
         return results;
     }
-
     /**
      * Gets the index of the selected observation.
      * @return The selected index, or -1 if nothing is selected.
@@ -38,53 +40,68 @@ public class SavedQueriesOutputData {
     public int getSelectedIndex() {
         return selectedIndex;
     }
-
     /**
      * Contains the values of one observation needed by the presenter.
      */
     public static class ObservationData {
+        /** The name. */
         private final String name;
+        /** The time. */
         private final int time;
+        /** The longitude. */
         private final float longitude;
+        /** The latitude. */
         private final float latitude;
+        /** The azimuth. */
         private final float azimuth;
+        /** The altitude. */
         private final float altitude;
 
         /**
          * Creates an ObservationData with the given observation values.
-         * @param name The name of the observed object.
-         * @param time The observation time as a UNIX timestamp.
-         * @param longitude The longitude of the observation point.
-         * @param latitude The latitude of the observation point.
-         * @param azimuth The azimuth of the observed object.
-         * @param altitude The altitude of the observed object.
+         * @param providedName The name of the observed object.
+         * @param providedTime The observation time as a UNIX timestamp.
+         * @param providedLongitude The longitude of the observation point.
+         * @param providedLatitude The latitude of the observation point.
+         * @param providedAzimuth The azimuth of the observed object.
+         * @param providedAltitude The altitude of the observed object.
          */
-        public ObservationData(String name, int time, float longitude,
-                               float latitude, float azimuth, float altitude) {
-            this.name = name;
-            this.time = time;
-            this.longitude = longitude;
-            this.latitude = latitude;
-            this.azimuth = azimuth;
-            this.altitude = altitude;
+        public ObservationData(final String providedName,
+                final int providedTime, final float providedLongitude,
+                               final float providedLatitude,
+                                       final float providedAzimuth,
+                                       final float providedAltitude) {
+            this.name = providedName;
+            this.time = providedTime;
+            this.longitude = providedLongitude;
+            this.latitude = providedLatitude;
+            this.azimuth = providedAzimuth;
+            this.altitude = providedAltitude;
         }
 
         /** @return The name of the observed object. */
-        public String getName() { return name; }
-
+        public String getName() {
+            return name;
+        }
         /** @return The observation time as a UNIX timestamp. */
-        public int getTime() { return time; }
-
+        public int getTime() {
+            return time;
+        }
         /** @return The longitude of the observation point. */
-        public float getLongitude() { return longitude; }
-
+        public float getLongitude() {
+            return longitude;
+        }
         /** @return The latitude of the observation point. */
-        public float getLatitude() { return latitude; }
-
+        public float getLatitude() {
+            return latitude;
+        }
         /** @return The azimuth of the observed object. */
-        public float getAzimuth() { return azimuth; }
-
+        public float getAzimuth() {
+            return azimuth;
+        }
         /** @return The altitude of the observed object. */
-        public float getAltitude() { return altitude; }
+        public float getAltitude() {
+            return altitude;
+        }
     }
 }

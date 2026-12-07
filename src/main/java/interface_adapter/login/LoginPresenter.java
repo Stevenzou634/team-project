@@ -11,20 +11,33 @@ import use_case.login.LoginOutputData;
  */
 public class LoginPresenter implements LoginOutputBoundary {
 
+    /** The login view model. */
     private final LoginViewModel loginViewModel;
+    /** The logged in view model. */
     private final LoggedInViewModel loggedInViewModel;
+    /** The view manager model. */
     private final ViewManagerModel viewManagerModel;
 
-    public LoginPresenter(ViewManagerModel viewManagerModel,
-                          LoggedInViewModel loggedInViewModel,
-                          LoginViewModel loginViewModel) {
-        this.viewManagerModel = viewManagerModel;
-        this.loggedInViewModel = loggedInViewModel;
-        this.loginViewModel = loginViewModel;
+    /**
+     * Creates a login presenter instance.
+     * @param providedViewManagerModel the view manager model
+     * @param providedLoggedInViewModel the logged in view model
+     * @param providedLoginViewModel the login view model
+     */
+    public LoginPresenter(final ViewManagerModel providedViewManagerModel,
+                          final LoggedInViewModel providedLoggedInViewModel,
+                          final LoginViewModel providedLoginViewModel) {
+        this.viewManagerModel = providedViewManagerModel;
+        this.loggedInViewModel = providedLoggedInViewModel;
+        this.loginViewModel = providedLoginViewModel;
     }
 
+    /**
+     * Prepare success view.
+     * @param response the response
+     */
     @Override
-    public void prepareSuccessView(LoginOutputData response) {
+    public void prepareSuccessView(final LoginOutputData response) {
         // On success, update the loggedInViewModel's state
         final LoggedInState loggedInState = loggedInViewModel.getState();
         loggedInState.setUsername(response.getUsername());
@@ -39,8 +52,12 @@ public class LoginPresenter implements LoginOutputBoundary {
         this.viewManagerModel.notifyViewChanged();
     }
 
+    /**
+     * Prepare fail view.
+     * @param error the error
+     */
     @Override
-    public void prepareFailView(String error) {
+    public void prepareFailView(final String error) {
         final LoginState loginState = loginViewModel.getState();
         loginState.setLoginError(error);
         loginViewModel.notifyStateChanged();

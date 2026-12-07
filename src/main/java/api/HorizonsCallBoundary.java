@@ -1,7 +1,8 @@
 package api;
 
 /**
- * Defines the methods that a HorizonsCall class must implement to make calls to NASA's Horizons API.
+ * Defines the methods that a HorizonsCall class must implement to make calls to
+ * NASA's Horizons API.
  */
 public interface HorizonsCallBoundary extends APICallBoundary {
 
@@ -10,7 +11,7 @@ public interface HorizonsCallBoundary extends APICallBoundary {
      * @param command The command to be added.
      * @return The body text of the returned call.
      */
-    public String getBodySearch(String command);
+    String getBodySearch(String command);
 
     /**
      * Adds headers necessary for getting ephemeris data.
@@ -21,5 +22,6 @@ public interface HorizonsCallBoundary extends APICallBoundary {
      * @param latitude The latitude of the observation point.
      * @return The body text of the returned call.
      */
-    public String getEphemerisData(String command, String startTime, String endTime, String longitude, String latitude);
+    String getEphemerisData(String command, String startTime, String endTime,
+            String longitude, String latitude);
 }

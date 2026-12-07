@@ -18,6 +18,12 @@ public interface SavedQueriesInputBoundary {
 
     /**
      * Saves the selected observation and presents the saved list.
+     * @param name the name
+     * @param time the time
+     * @param longitude the longitude
+     * @param latitude the latitude
+     * @param azimuth the azimuth
+     * @param altitude the altitude
      */
     void save(String name, int time, float longitude,
               float latitude, float azimuth, float altitude);

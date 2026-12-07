@@ -15,34 +15,68 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class HorizonsEphemerisDataAccessObject implements CelestialPositionDataAccessInterface {
+public class HorizonsEphemerisDataAccessObject implements
+        CelestialPositionDataAccessInterface {
+    /** Max fraction digits. */
+    private static final int MAX_FRACTION_DIGITS = 9;
 
-    private static final DateTimeFormatter INPUT_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+    /** Table marker length. */
+    private static final int TABLE_MARKER_LENGTH = 5;
+
+    /** Min column count. */
+    private static final int MIN_COLUMN_COUNT = 5;
+
+    /** Azimuth column. */
+    private static final int AZIMUTH_COLUMN = 3;
+
+    /** Altitude column. */
+    private static final int ALTITUDE_COLUMN = 4;
+
+
+    /** The input format. */
+    private static final DateTimeFormatter INPUT_FORMAT = DateTimeFormatter
+            .ofPattern("yyyy-MM-dd HH:mm:ss")
             .withZone(ZoneOffset.UTC);
 
-        private static final DateTimeFormatter RESPONSE_FORMAT = new DateTimeFormatterBuilder()
+        /** The response format. */
+        private static final DateTimeFormatter RESPONSE_FORMAT =
+                new DateTimeFormatterBuilder()
             .appendPattern("uuuu-MMM-dd HH:mm")
             .optionalStart()
             .appendPattern(":ss")
             .optionalStart()
-            .appendFraction(ChronoField.NANO_OF_SECOND, 1, 9, true)
+            .appendFraction(ChronoField.NANO_OF_SECOND, 1, MAX_FRACTION_DIGITS,
+                    true)
             .optionalEnd()
             .optionalEnd()
             .toFormatter(Locale.ENGLISH);
 
+    /** The horizons call. */
     private final HorizonsCallBoundary horizonsCall;
 
+    /**
+     * Creates a horizons ephemeris data access object instance.
+     * @param providedHorizonsCall the horizons call
+     */
     public HorizonsEphemerisDataAccessObject(
-            HorizonsCallBoundary horizonsCall) {
-        this.horizonsCall = horizonsCall;
+            final HorizonsCallBoundary providedHorizonsCall) {
+        this.horizonsCall = providedHorizonsCall;
     }
 
+    /**
+     * Returns the ephemeris.
+     * @param objectName the object name
+     * @param location the location
+     * @param startTime the start time
+     * @param endTime the end time
+     * @return the ephemeris
+     */
     @Override
     public List<EphemerisData> getEphemeris(
-            String objectName,
-            ObserverLocation location,
-            Instant startTime,
-            Instant endTime) {
+            final String objectName,
+            final ObserverLocation location,
+            final Instant startTime,
+            final Instant endTime) {
 
         String rawData = horizonsCall.getEphemerisData(
                 objectName,
@@ -63,9 +97,9 @@ public class HorizonsEphemerisDataAccessObject implements CelestialPositionDataA
      * @return the parsed ephemeris observations
      */
     private List<EphemerisData> parseEphemeris(
-            String rawData,
-            String objectName,
-            ObserverLocation location) {
+            final String rawData,
+            final String objectName,
+            final ObserverLocation location) {
 
         List<EphemerisData> results = new ArrayList<>();
 
@@ -76,7 +110,7 @@ public class HorizonsEphemerisDataAccessObject implements CelestialPositionDataA
             throw new IllegalArgumentException("Invalid ephemeris response.");
         }
 
-        String table = rawData.substring(start + 5, end);
+        String table = rawData.substring(start + TABLE_MARKER_LENGTH, end);
         String[] lines = table.split("\\R");
 
         for (String line : lines) {
@@ -86,19 +120,21 @@ public class HorizonsEphemerisDataAccessObject implements CelestialPositionDataA
 
             String[] columns = line.split(",", -1);
 
-            if (columns.length < 5) {
-                throw new IllegalArgumentException("Invalid ephemeris observation: " + line);
+            if (columns.length < MIN_COLUMN_COUNT) {
+                throw new IllegalArgumentException(
+                        "Invalid ephemeris observation: " + line);
             }
 
             String date = columns[0].trim();
 
             LocalDateTime dateTime = LocalDateTime.parse(date, RESPONSE_FORMAT);
 
-            int timestamp = Math.toIntExact(dateTime.toEpochSecond(ZoneOffset.UTC));
+            int timestamp = Math.toIntExact(dateTime.toEpochSecond(ZoneOffset
+                    .UTC));
 
-            float azimuth = Float.parseFloat(columns[3].trim());
+            float azimuth = Float.parseFloat(columns[AZIMUTH_COLUMN].trim());
 
-            float altitude = Float.parseFloat(columns[4].trim());
+            float altitude = Float.parseFloat(columns[ALTITUDE_COLUMN].trim());
 
             EphemerisData observation = new EphemerisData(
                     objectName,

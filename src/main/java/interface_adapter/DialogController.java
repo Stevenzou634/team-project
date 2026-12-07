@@ -6,42 +6,81 @@ import interface_adapter.explore.ExploreState;
 
 import java.util.function.Consumer;
 
-/** Coordinates dialog requests without depending on the Swing presentation layer. */
+/**
+ * Coordinates dialog requests without depending on the Swing presentation
+ * layer.
+ */
 public class DialogController {
 
+    /** The search view model. */
     private final SearchViewModel searchViewModel;
+    /** The dialog view model. */
     private final DialogViewModel dialogViewModel;
 
-    public DialogController(SearchViewModel searchViewModel, DialogViewModel dialogViewModel) {
-        this.searchViewModel = searchViewModel;
-        this.dialogViewModel = dialogViewModel;
+    /**
+     * Creates a dialog controller instance.
+     * @param providedSearchViewModel the search view model
+     * @param providedDialogViewModel the dialog view model
+     */
+    public DialogController(final SearchViewModel providedSearchViewModel,
+            final DialogViewModel providedDialogViewModel) {
+        this.searchViewModel = providedSearchViewModel;
+        this.dialogViewModel = providedDialogViewModel;
     }
 
+    /**
+     * Activate dialog.
+     */
     public void activateDialog() {
         SearchState currentSearchState = searchViewModel.getState();
-        searchViewModel.setState(currentSearchState.selectMode(currentSearchState.getSearchMode()));
+        searchViewModel.setState(currentSearchState.selectMode(
+                currentSearchState.getSearchMode()));
         searchViewModel.notifyStateChanged();
     }
 
+    /**
+     * Deactivate dialog.
+     */
     public void deactivateDialog() {
         SearchState currentSearchState = searchViewModel.getState();
         searchViewModel.setState(currentSearchState.hide());
         searchViewModel.notifyStateChanged();
     }
 
-    public void showErrorMessage(String title, String message) {
-        dialogViewModel.requestMessage(title, message, DialogViewModel.MessageType.ERROR);
+    /**
+     * Show error message.
+     * @param title the title
+     * @param message the message
+     */
+    public void showErrorMessage(final String title, final String message) {
+        dialogViewModel.requestMessage(title, message,
+                DialogViewModel.MessageType.ERROR);
     }
 
-    public void showInformationMessage(String title, String message) {
-        dialogViewModel.requestMessage(title, message, DialogViewModel.MessageType.INFORMATION);
+    /**
+     * Show information message.
+     * @param title the title
+     * @param message the message
+     */
+    public void showInformationMessage(final String title,
+            final String message) {
+        dialogViewModel.requestMessage(title, message,
+                DialogViewModel.MessageType.INFORMATION);
     }
 
-    public void showPhotoDetails(ExploreState.Photo photo) {
+    /**
+     * Show photo details.
+     * @param photo the photo
+     */
+    public void showPhotoDetails(final ExploreState.Photo photo) {
         dialogViewModel.requestPhotoDetails(photo);
     }
 
-    public void requestImageSelection(Consumer<String> onImageSelected) {
+    /**
+     * Request image selection.
+     * @param onImageSelected the on image selected
+     */
+    public void requestImageSelection(final Consumer<String> onImageSelected) {
         dialogViewModel.requestImageSelection(onImageSelected);
     }
 }

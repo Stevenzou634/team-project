@@ -6,17 +6,23 @@ package interface_adapter;
  */
 public class ViewSwitchController {
 
+    /** The view manager model. */
     private final ViewManagerModel viewManagerModel;
 
-    public ViewSwitchController(ViewManagerModel viewManagerModel) {
-        this.viewManagerModel = viewManagerModel;
+    /**
+     * Creates a view switch controller instance.
+     * @param providedViewManagerModel the view manager model
+     */
+    public ViewSwitchController(final ViewManagerModel
+            providedViewManagerModel) {
+        this.viewManagerModel = providedViewManagerModel;
     }
 
     /**
      * Shows the view with the given name.
      * @param viewName the name the view was registered with in the AppBuilder
      */
-    public void switchTo(String viewName) {
+    public void switchTo(final String viewName) {
         viewManagerModel.setState(viewName);
         viewManagerModel.notifyViewChanged();
     }

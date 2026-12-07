@@ -13,17 +13,21 @@ import use_case.explore.PhotoOutputData;
  */
 public class ExplorePresenter implements ExploreOutputBoundary {
 
+    /** The explore view model. */
     private final ExploreViewModel exploreViewModel;
+    /** The view manager model. */
     private final ViewManagerModel viewManagerModel;
 
     /**
      * Creates an ExplorePresenter with given view models.
-     * @param viewManagerModel The model of the view manager, used to switch to the Explore View.
-     * @param exploreViewModel The view model for the Explore View.
+     * @param providedViewManagerModel The model of the view manager, used to
+     * switch to the Explore View.
+     * @param providedExploreViewModel The view model for the Explore View.
      */
-    public ExplorePresenter(ViewManagerModel viewManagerModel, ExploreViewModel exploreViewModel) {
-        this.viewManagerModel = viewManagerModel;
-        this.exploreViewModel = exploreViewModel;
+    public ExplorePresenter(final ViewManagerModel providedViewManagerModel,
+            final ExploreViewModel providedExploreViewModel) {
+        this.viewManagerModel = providedViewManagerModel;
+        this.exploreViewModel = providedExploreViewModel;
     }
 
     /**
@@ -31,12 +35,13 @@ public class ExplorePresenter implements ExploreOutputBoundary {
      * @param outputData The output data.
      */
     @Override
-    public void prepareSuccessView(ExploreOutputData outputData) {
+    public void prepareSuccessView(final ExploreOutputData outputData) {
         final List<ExploreState.UserSection> sections = new ArrayList<>();
         for (String username : outputData.getUsernames()) {
             final List<ExploreState.Photo> photos = new ArrayList<>();
             for (PhotoOutputData photo : outputData.getPhotos(username)) {
-                photos.add(new ExploreState.Photo(photo.getTitle(), username, photo.getCelestialObject(),
+                photos.add(new ExploreState.Photo(photo.getTitle(), username,
+                        photo.getCelestialObject(),
                         photo.getDateTaken(), photo.getImagePath()));
             }
             sections.add(new ExploreState.UserSection(username, photos));
@@ -49,10 +54,11 @@ public class ExplorePresenter implements ExploreOutputBoundary {
 
     /**
      * Shows the message on the Explore page instead of photos.
-     * @param errorMessage The explanation of the failure, e.g. that there is nothing to explore yet.
+     * @param errorMessage The explanation of the failure, e.g. that there is
+     * nothing to explore yet.
      */
     @Override
-    public void prepareFailView(String errorMessage) {
+    public void prepareFailView(final String errorMessage) {
         final ExploreState state = new ExploreState();
         state.setMessage(errorMessage);
         showExplorePage(state);
@@ -62,7 +68,7 @@ public class ExplorePresenter implements ExploreOutputBoundary {
      * Updates the Explore View with the given state and switches to it.
      * @param state The new explore state.
      */
-    private void showExplorePage(ExploreState state) {
+    private void showExplorePage(final ExploreState state) {
         exploreViewModel.setState(state);
         exploreViewModel.notifyStateChanged();
 

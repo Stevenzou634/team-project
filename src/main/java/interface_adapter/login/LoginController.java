@@ -8,10 +8,16 @@ import use_case.login.LoginInputData;
  */
 public class LoginController {
 
+    /** The login use case interactor. */
     private final LoginInputBoundary loginUseCaseInteractor;
 
-    public LoginController(LoginInputBoundary loginUseCaseInteractor) {
-        this.loginUseCaseInteractor = loginUseCaseInteractor;
+    /**
+     * Creates a login controller instance.
+     * @param providedLoginUseCaseInteractor the login use case interactor
+     */
+    public LoginController(final LoginInputBoundary
+            providedLoginUseCaseInteractor) {
+        this.loginUseCaseInteractor = providedLoginUseCaseInteractor;
     }
 
     /**
@@ -19,7 +25,7 @@ public class LoginController {
      * @param username the username of the user logging in
      * @param password the password of the user logging in
      */
-    public void execute(String username, String password) {
+    public void execute(final String username, final String password) {
         final LoginInputData loginInputData = new LoginInputData(
                 username, password);
 

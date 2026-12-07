@@ -8,14 +8,21 @@ import java.util.List;
  */
 public class ExploreViewModel {
 
+    /** The view name. */
     public static final String VIEW_NAME = "explore";
 
+    /** The title label. */
     public static final String TITLE_LABEL = "Explore";
+    /** The back button label. */
     public static final String BACK_BUTTON_LABEL = "Back";
-    public static final String IMAGE_ERROR_MESSAGE = "This photo could not be loaded.";
+    /** The image error message. */
+    public static final String IMAGE_ERROR_MESSAGE =
+            "This photo could not be loaded.";
 
+    /** The listeners. */
     private final List<ExploreViewModelListener> listeners = new ArrayList<>();
 
+    /** The state. */
     private ExploreState state = new ExploreState();
 
     /**
@@ -25,20 +32,19 @@ public class ExploreViewModel {
     public ExploreState getState() {
         return this.state;
     }
-
     /**
      * Replaces the current explore state.
-     * @param state The new explore state.
+     * @param providedState The new explore state.
      */
-    public void setState(ExploreState state) {
-        this.state = state;
+    public void setState(final ExploreState providedState) {
+        this.state = providedState;
     }
 
     /**
      * Adds a listener to be notified when the state changes.
      * @param listener The listener to add.
      */
-    public void addListener(ExploreViewModelListener listener) {
+    public void addListener(final ExploreViewModelListener listener) {
         listeners.add(listener);
     }
 
