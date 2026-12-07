@@ -129,18 +129,35 @@ Hobbyist star trackers face two primary challenges:
 
 ## Entities
 
-### QueryObject (abstract)
-Stores what the user asks for: where and when they want to observe.
-- `observerLocation: ObserverLocation`: where the user wants to observe
-- `observerTime: ZonedDateTime`: when the user wants to observe, including the time zone
+### User
+A registered user and the observations they have saved.
+- `username: String`
+- `password: String`
+- `savedQueries: List<EphemerisData>`: observations this user has saved
 
-### LocationQuery extends QueryObject
-"What can I see from this location at this time?"
-- `minAltitude: double`: only objects at least this many degrees above the horizon are shown
+**Methods:**
+- `getSavedQueries(): List<EphemerisData>`: returns an unmodifiable list of the saved observations
+- `saveQuery(result: EphemerisData): void`: adds an observation to the saved list
+- `removeQuery(result: EphemerisData): void`: removes an observation from the saved list
 
-### ObjectQuery extends QueryObject
-"Where is this object from this location at this time?"
-- `celestialBody: String`: name of the celestial object to track
+### UserFactory
+Creates `User` objects, so the sign-up use case does not depend on the `User` constructor.
+
+**Methods:**
+- `create(username: String, password: String): User`
+
+### EphemerisData
+The position of one celestial object at one point in time, as seen from one place on Earth. Returned by the NASA JPL Horizons API and saved by users.
+- `name: String`: name of the observed object
+- `time: int`: time of the observation, as a UNIX timestamp
+- `longitude: float`: longitude of the observation point, in degrees
+- `latitude: float`: latitude of the observation point, in degrees
+- `azimuth: float`: compass direction of the object, in degrees (0° = North, 90° = East)
+- `altitude: float`: angle above the horizon, in degrees (negative = below the horizon)
+
+**Methods:**
+- `getObservationLocation(): List<Float>`: returns the observation point as a (longitude, latitude) pair
+- `getObservedObjectLocation(): List<Float>`: returns the object's position as an (azimuth, altitude) pair
 
 ### ObserverLocation
 A place on Earth where the user observes from.
@@ -150,44 +167,15 @@ A place on Earth where the user observes from.
 **Methods:**
 - `isValid(): boolean`: returns true if latitude is in [-90, 90] and longitude is in [-180, 180]
 
-### TrackedLocation
-The result of a query: all tracked objects for one location and time, plus the weather there.
-For an `ObjectQuery`, the list contains a single object.
-- `location: ObserverLocation`: the observer's location
-- `time: ZonedDateTime`: the time this result was calculated for
-- `weather: Weather`: the weather at that location and time
-- `trackedObjects: List<TrackedObject>`: the objects calculated for this location
+### Post
+A photo of a celestial object shared by a user, shown on the Explore page.
+- `title: String`: title of the photo
+- `username: String`: username of the user who posted the photo
+- `celestialObject: String`: name of the celestial object in the photo
+- `dateTaken: LocalDate`: the date the photo was taken
+- `imagePath: String`: path of the image file
 
-**Methods:**
-- `getVisibleObjects(minAltitude: double): List<TrackedObject>`: returns only the objects at least `minAltitude` degrees above the horizon
-
-### TrackedObject
-The calculated position of one celestial object at a given time and location.
-- `objectName: String`: name of the object
-- `objectElevation: double`: angle above the horizon, in degrees (negative = below the horizon)
-- `objectAzimuth: double`: compass direction, in degrees (0° = North, 90° = East)
-
-**Methods:**
-- `isVisible(minAltitude: double): boolean`: returns true if `objectElevation` is at least `minAltitude`
-
-### Weather
-The weather at one location and time, from the Open-Meteo Forecast API.
-- `cloudCover: double`: total cloud cover, in %; the most important factor for astrophotography
-- `precipitationProbability: double`: chance of rain or snow, in %
-- `humidity: double`: relative humidity, in %; high humidity can fog up lenses
-- `temperature: double`: in °C
-- `windSpeed: double`: in km/h; strong wind shakes the telescope
-
-### User
-A registered user and the results they have saved.
-- `username: String`
-- `password: String`
-- `savedLocations: List<TrackedLocation>`: results this user has saved
-
-**Methods:**
-- `saveLocation(result: TrackedLocation): void`: adds a result to the saved list
-- `removeLocation(result: TrackedLocation): void`: removes a result from the saved list
-
+All fields have getters methods, not listed in this section.
 
 ---
 
