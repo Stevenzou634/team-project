@@ -20,7 +20,7 @@ import interface_adapter.body_code_search.SearchViewModel;
 import interface_adapter.body_code_search.SearchController;
 import interface_adapter.body_code_search.SearchPresenter;
 import interface_adapter.body_code_search.BodySelectionController;
-import interface_adapter.body_code_search.SearchModeController;
+import interface_adapter.body_code_search.SearchDialogController;
 import interface_adapter.logged_in.LoggedInViewModel;
 import interface_adapter.login.LoginController;
 import interface_adapter.login.LoginPresenter;
@@ -103,7 +103,6 @@ public class AppBuilder {
     private LoggedInViewModel loggedInViewModel;
     private MainView mainView;
     private SearchViewModel searchViewModel;
-    private SearchView searchView;
     private MajorBodySearchView majorBodySearchView;
     private SmallBodySearchView smallBodySearchView;
     private UserView userView;
@@ -211,7 +210,6 @@ public class AppBuilder {
         new DialogView(cardPanel, dialogViewModel);
         final DialogController dialogController = new DialogController(searchViewModel, dialogViewModel);
         mainView.setDialogController(dialogController);
-        searchView.setDialogController(dialogController);
         signupView.setDialogController(dialogController);
         uploadView.setDialogController(dialogController);
         exploreView.setDialogController(dialogController);
@@ -220,8 +218,9 @@ public class AppBuilder {
 
     public AppBuilder addSearchDialog() {
         searchViewModel = new SearchViewModel();
-        SearchModeController searchModeController = new SearchModeController(searchViewModel);
-        searchView = new SearchView(searchViewModel, searchModeController, majorBodySearchView, smallBodySearchView);
+        SearchDialogController searchDialogController = new SearchDialogController(
+            searchViewModel, new BodySelectionController(loggedInViewModel));
+        new SearchView(searchViewModel, searchDialogController, majorBodySearchView, smallBodySearchView);
         return this;
     }
 
@@ -232,7 +231,6 @@ public class AppBuilder {
             searchViewModel);
         smallBodySearchView.setSearchController(searchController);
         majorBodySearchView.setSearchController(searchController);
-        searchView.setBodySelectionController(new BodySelectionController(loggedInViewModel));
         return this;
     }
 

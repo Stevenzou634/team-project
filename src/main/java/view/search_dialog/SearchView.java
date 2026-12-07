@@ -1,9 +1,7 @@
 package view.search_dialog;
 
-import interface_adapter.DialogController;
-import interface_adapter.body_code_search.BodySelectionController;
 import interface_adapter.body_code_search.SearchState;
-import interface_adapter.body_code_search.SearchModeController;
+import interface_adapter.body_code_search.SearchDialogController;
 import interface_adapter.body_code_search.SearchViewModel;
 import interface_adapter.body_code_search.SearchViewModelListener;
 import use_case.body_code_search.BodySearchStrategy;
@@ -24,6 +22,7 @@ public class SearchView extends JDialog implements SearchViewModelListener {
     private static final int MINIMUM_HEIGHT = 400;
 
     private final SearchViewModel searchViewModel;
+    private final SearchDialogController searchDialogController;
     private final Map<SearchState.SearchModes, BodySearchStrategy> searchStrategies =
             new EnumMap<>(SearchState.SearchModes.class);
     private final Map<SearchState.SearchModes, String> searchViewNames =
@@ -44,16 +43,15 @@ public class SearchView extends JDialog implements SearchViewModelListener {
 
     private final JToggleButton majorToggle = new JToggleButton("Major Body");
     private final JToggleButton smallToggle = new JToggleButton("Small Body");
-    private DialogController dialogController;
-    private BodySelectionController bodySelectionController;
     private SearchOutputData renderedOutputData;
 
     /** Creates the dialog with its view model, mode controller, and search cards. */
     public SearchView(SearchViewModel searchViewModel,
-                      SearchModeController searchModeController,
+                      SearchDialogController searchDialogController,
                       MajorBodySearchView majorBodySearchView,
                       SmallBodySearchView smallBodySearchView) {
         this.searchViewModel = searchViewModel;
+        this.searchDialogController = searchDialogController;
         this.searchViewModel.addListener(this);
 
         searchStrategies.put(majorBodySearchView.getSearchMode(), majorBodySearchView);
@@ -75,14 +73,7 @@ public class SearchView extends JDialog implements SearchViewModelListener {
             if (!event.getValueIsAdjusting()) {
                 boolean canConfirm = hasConfirmableSelection();
                 confirmButton.setEnabled(canConfirm);
-                SearchState currentState = searchViewModel.getState();
-                SearchState nextState = canConfirm
-                        ? currentState.confirming()
-                        : currentState.resultsReady();
-                if (nextState.getLifecycle() != currentState.getLifecycle()) {
-                    searchViewModel.setState(nextState);
-                    searchViewModel.notifyStateChanged();
-                }
+                searchDialogController.updateSelectionState(canConfirm);
             }
         });
 
@@ -90,8 +81,8 @@ public class SearchView extends JDialog implements SearchViewModelListener {
         searchModeGroup.add(majorToggle);
         searchModeGroup.add(smallToggle);
 
-        majorToggle.addActionListener(evt -> searchModeController.selectMode(SearchState.SearchModes.MAJOR_BODY));
-        smallToggle.addActionListener(evt -> searchModeController.selectMode(SearchState.SearchModes.SMALL_BODY));
+        majorToggle.addActionListener(evt -> searchDialogController.selectMode(SearchState.SearchModes.MAJOR_BODY));
+        smallToggle.addActionListener(evt -> searchDialogController.selectMode(SearchState.SearchModes.SMALL_BODY));
 
         JPanel searchModeBar = new JPanel(new GridLayout(1, 2));
         searchModeBar.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 8));
@@ -114,27 +105,17 @@ public class SearchView extends JDialog implements SearchViewModelListener {
         dialogActions.add(cancelButton);
         dialogActions.add(confirmButton);
         this.add(dialogActions, BorderLayout.SOUTH);
-        cancelButton.addActionListener(event -> closeWithoutSelection());
+        cancelButton.addActionListener(event -> searchDialogController.closeDialog());
         confirmButton.addActionListener(event -> confirmSelectedBody());
         this.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent event) {
-                closeWithoutSelection();
+                searchDialogController.closeDialog();
             }
         });
         stateChanged();
         this.pack();
         this.setLocationRelativeTo(null);
-    }
-
-    /** Supplies the controller used to hide the dialog without committing a selection. */
-    public void setDialogController(DialogController dialogController) {
-        this.dialogController = dialogController;
-    }
-
-    /** Supplies the controller that commits a selected result to main-view state. */
-    public void setBodySelectionController(BodySelectionController bodySelectionController) {
-        this.bodySelectionController = bodySelectionController;
     }
 
     /** Updates the active card, result table, dialog visibility, and confirm availability. */
@@ -209,15 +190,14 @@ public class SearchView extends JDialog implements SearchViewModelListener {
 
     /** Commits the selected row and closes the dialog. */
     private void confirmSelectedBody() {
-        if (!hasConfirmableSelection() || bodySelectionController == null) {
+        if (!hasConfirmableSelection()) {
             return;
         }
         int modelRow = resultsTable.convertRowIndexToModel(resultsTable.getSelectedRow());
         String id = getCell(modelRow, "ID");
         String name = getCell(modelRow, "Name");
         String nameOrDesignation = name.isBlank() ? getCell(modelRow, "Primary Designation") : name;
-        bodySelectionController.confirmSelection(id, nameOrDesignation);
-        closeWithoutSelection();
+        searchDialogController.confirmSelection(id, nameOrDesignation);
     }
 
     /** Returns a trimmed table cell value, or an empty string when the column is absent. */
@@ -230,11 +210,4 @@ public class SearchView extends JDialog implements SearchViewModelListener {
         return value == null ? "" : value.toString().trim();
     }
 
-    /** Hides the dialog without changing the committed body selection. */
-    private void closeWithoutSelection() {
-        if (dialogController == null) {
-            throw new IllegalStateException("DialogController has not been set");
-        }
-        dialogController.deactivateDialog();
-    }
 }
