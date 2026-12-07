@@ -20,14 +20,16 @@ public class MajorBodySearchView extends JPanel implements BodySearchStrategy {
 
     /** Creates the major-body search card. */
     public MajorBodySearchView() {
-        this.setLayout(new FlowLayout());
+        this.setLayout(new BorderLayout(8, 8));
 
         JLabel title = new JLabel("Search Major Bodies");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 18f));
-        this.add(title);
+        this.add(title, BorderLayout.NORTH);
 
-        this.add(searchButton);
-        this.add(status);
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        actions.add(status);
+        actions.add(searchButton);
+        this.add(actions, BorderLayout.SOUTH);
         searchButton.addActionListener(event -> submitSearch());
     }
 

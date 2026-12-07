@@ -100,25 +100,22 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         contentPanel.setBorder(BorderFactory.createEmptyBorder(PADDING, PADDING, PADDING, PADDING));
 
         // Get Ephemeris input fields.
-        final JPanel inputPanel = new JPanel(new GridLayout(5, 2, 5, 5));
-
-        inputPanel.add(new JLabel("Selected Body:"));
-        final JPanel selectedBodyPanel = new JPanel(new BorderLayout(5, 0));
+        final JPanel inputPanel = new JPanel(new GridBagLayout());
+        final JPanel selectedBodyPanel = new JPanel(new BorderLayout(13, 0));
         selectedBodyPanel.add(selectedObjectLabel, BorderLayout.CENTER);
         selectedBodyPanel.add(bodyCodeSearchButton, BorderLayout.EAST);
-        inputPanel.add(selectedBodyPanel);
-
-        inputPanel.add(new JLabel("Latitude:"));
-        inputPanel.add(latitudeInput);
-
-        inputPanel.add(new JLabel("Longitude:"));
-        inputPanel.add(longitudeInput);
-
-        inputPanel.add(new JLabel("Start Time:"));
-        inputPanel.add(startTimeInput);
-
-        inputPanel.add(new JLabel("End Time:"));
-        inputPanel.add(endTimeInput);
+        addInputRow(inputPanel, 0, new JLabel("Selected Body:"), selectedBodyPanel);
+        addInputRow(inputPanel, 1, new JLabel("Latitude:"), latitudeInput);
+        addInputRow(inputPanel, 2, new JLabel("Longitude:"), longitudeInput);
+        addInputRow(inputPanel, 3, new JLabel("Start Time:"), startTimeInput);
+        addInputRow(inputPanel, 4, new JLabel("End Time:"), endTimeInput);
+        final GridBagConstraints rightSideSpace = new GridBagConstraints();
+        rightSideSpace.gridx = 2;
+        rightSideSpace.gridy = 0;
+        rightSideSpace.gridheight = 5;
+        rightSideSpace.weightx = 1;
+        rightSideSpace.fill = GridBagConstraints.HORIZONTAL;
+        inputPanel.add(Box.createHorizontalGlue(), rightSideSpace);
 
         final JPanel ephemerisInputPanel = new JPanel(new BorderLayout(5, 5));
 
@@ -147,6 +144,22 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
         this.add(contentPanel, BorderLayout.CENTER);
 
         updateSelectedObject();
+    }
+
+    private static void addInputRow(JPanel inputPanel, int row, Component label, Component input) {
+        final GridBagConstraints labelConstraints = new GridBagConstraints();
+        labelConstraints.gridx = 0;
+        labelConstraints.gridy = row;
+        labelConstraints.anchor = GridBagConstraints.LINE_START;
+        labelConstraints.insets = new Insets(2, 0, 2, 16);
+        inputPanel.add(label, labelConstraints);
+
+        final GridBagConstraints inputConstraints = new GridBagConstraints();
+        inputConstraints.gridx = 1;
+        inputConstraints.gridy = row;
+        inputConstraints.anchor = GridBagConstraints.LINE_START;
+        inputConstraints.insets = new Insets(2, 0, 2, 0);
+        inputPanel.add(input, inputConstraints);
     }
 
     /**
@@ -306,7 +319,7 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
             this.degrees = new ClampedNumberField(0, 0, maximumDegrees, 3);
             this.hemisphere = new JComboBox<>(new String[]{positiveHemisphere, negativeHemisphere});
 
-            setLayout(new FlowLayout(FlowLayout.LEFT, 4, 0));
+            setLayout(new FlowLayout(FlowLayout.LEFT, 10, 0));
             add(degrees);
             add(new JLabel("deg"));
             add(minutes);
@@ -423,8 +436,17 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
             final JLabel title = new JLabel(label);
             title.setFont(title.getFont().deriveFont(10f));
             choice.add(title, BorderLayout.NORTH);
-            selector.setPreferredSize(new Dimension(width, selector.getPreferredSize().height));
-            choice.add(selector, BorderLayout.CENTER);
+            if (selector instanceof ClampedNumberField) {
+                JPanel numberField = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+                numberField.add(selector);
+                choice.add(numberField, BorderLayout.CENTER);
+            } else {
+                selector.setPreferredSize(new Dimension(width, selector.getPreferredSize().height));
+                choice.add(selector, BorderLayout.CENTER);
+            }
+            if (getComponentCount() > 0) {
+                add(Box.createRigidArea(new Dimension(8, 0)));
+            }
             add(choice);
         }
 
@@ -451,6 +473,15 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
             ((AbstractDocument) getDocument()).setDocumentFilter(new DigitsOnlyFilter());
             addActionListener(event -> clampValue());
             addFocusListener(new java.awt.event.FocusAdapter() {
+                @Override
+                public void focusGained(java.awt.event.FocusEvent event) {
+                    final java.awt.event.FocusEvent.Cause cause = event.getCause();
+                    if (cause == java.awt.event.FocusEvent.Cause.TRAVERSAL_FORWARD
+                            || cause == java.awt.event.FocusEvent.Cause.TRAVERSAL_BACKWARD) {
+                        selectAll();
+                    }
+                }
+
                 @Override
                 public void focusLost(java.awt.event.FocusEvent event) {
                     clampValue();

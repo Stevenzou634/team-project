@@ -94,12 +94,14 @@ public class SearchView extends JDialog implements SearchViewModelListener {
         JPanel searchPanel = new JPanel(new BorderLayout());
         searchPanel.add(searchModeBar, BorderLayout.NORTH);
         searchPanel.add(searchSettingsCard, BorderLayout.CENTER);
-        this.add(searchPanel, BorderLayout.NORTH);
         JPanel resultsPanel = new JPanel(new BorderLayout());
         resultsStatus.setBorder(BorderFactory.createEmptyBorder(6, 8, 6, 8));
         resultsPanel.add(resultsStatus, BorderLayout.NORTH);
         resultsPanel.add(new JScrollPane(resultsTable), BorderLayout.CENTER);
-        this.add(resultsPanel, BorderLayout.CENTER);
+        JSplitPane searchResultsSplit = new JSplitPane(JSplitPane.VERTICAL_SPLIT, searchPanel, resultsPanel);
+        searchResultsSplit.setResizeWeight(0.4);
+        searchResultsSplit.setContinuousLayout(true);
+        this.add(searchResultsSplit, BorderLayout.CENTER);
 
         JPanel dialogActions = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         dialogActions.add(cancelButton);
@@ -115,6 +117,7 @@ public class SearchView extends JDialog implements SearchViewModelListener {
         });
         stateChanged();
         this.pack();
+        searchResultsSplit.setDividerLocation(0.4);
         this.setLocationRelativeTo(null);
     }
 
