@@ -139,6 +139,7 @@ A registered user and the observations they have saved.
 - `getSavedQueries(): List<EphemerisData>`: returns an unmodifiable list of the saved observations
 - `saveQuery(result: EphemerisData): void`: adds an observation to the saved list
 - `removeQuery(result: EphemerisData): void`: removes an observation from the saved list
+- `removeQuery(index: int): void`: removes the saved observation at the given index
 
 ### UserFactory
 Creates `User` objects, so the sign-up use case does not depend on the `User` constructor.

@@ -21,6 +21,7 @@ class User {
   + getSavedQueries(): List<EphemerisData>
   + saveQuery(result: EphemerisData): void
   + removeQuery(result: EphemerisData): void
+  + removeQuery(index: int): void
 }
 class EphemerisData {
   - name: String
