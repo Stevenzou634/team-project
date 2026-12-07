@@ -1,14 +1,10 @@
-# Azimuth
-
-## Astronomy Tracking App
+# Azimuth - Explore, Track, Discover 🔭
 
 ### Team Members
 - James Fu
 - Laien Zou
 - Austin Zhang
 - Sachkeerat Chhina
-
----
 
 ## Project Description
 
@@ -26,8 +22,6 @@ Hobbyist star trackers face two primary challenges:
 -  Allow hobbyists to see weather forecasts and historical climate data at those locations at those times in order to make informed decisions as to whether they are likely able to get a clean picture.
 
 
----
-
 ## User Stories
 
 - As a casual stargazer, I want to know which celestial bodies will be visible from a specific location at a given time.
@@ -43,10 +37,6 @@ Hobbyist star trackers face two primary challenges:
 
 
 - As a beginner astronomer, I want to learn basic information about the celestial objects I find so that I can better understand what I am observing.
-
-
-
----
 
 ## Use Cases
 
@@ -73,14 +63,14 @@ Hobbyist star trackers face two primary challenges:
 #### User wants to know where to look in the sky for a selected celestial object from a given location during a specified time period.
 1. The user selects a celestial object (see Use Case 5) and enters their observation location, start time, and end time.
 2. The system validates the inputs and retrieves hourly ephemeris data for the selected object using NASA's Horizons API.
-3. The system displays the object's position at each observation time, including its azimuth (direction) and altitude (height relative to the horizon).
+3. The system displays the object's position at each observation time, including its azimuth and altitude.
 4. If the inputs are invalid or no ephemeris data is available, the system displays an appropriate error message.
 
 ### Use Case 5
 #### User wants to find and select a specific celestial object to observe.
-1. The user chooses whether to search for a major body (e.g., a planet) or a small body (e.g., an asteroid).
+1. The user chooses whether to search for a major body or a small body.
 2. The user enters a search query or applies available filters to identify the desired celestial object.
-3. The system searches NASA's Horizons database and displays matching supported celestial objects, including their names and identifiers.
+3. The system searches NASA's Horizons database and displays matching supported celestial objects.
 4. The user selects and confirms a celestial object, which becomes the selected body for use case 4.
 
 ### Use Case 6
@@ -114,9 +104,6 @@ Hobbyist star trackers face two primary challenges:
 6. The system displays the full-size photo with its details.
 7. If a photo cannot be loaded, the system shows a placeholder and an error message instead of the image.
 
-
----
-
 ## Minimal Viable Product (MVP)
 
 | Team Member       | MVP Use Case                                                                                                           |
@@ -125,8 +112,6 @@ Hobbyist star trackers face two primary challenges:
 | Laien Zou         | Sign up, log in, log out, upload photos and browse the Explore page                                                    |
 | Austin Zhang      | Save results and observing locations to the user page                                                                  |
 | Sachkeerat Chhina | Search for a celestial object's data using user input and NASA Horizons API and convert it into EphemerisData Object   |
-
----
 
 ## Entities
 
@@ -179,8 +164,6 @@ A photo of a celestial object shared by a user, shown on the Explore page.
 
 All fields have getters methods, not listed in this section.
 
----
-
 ## API Usage
 
 ### NASA JPL Horizons API
@@ -191,8 +174,6 @@ All fields have getters methods, not listed in this section.
 - Gets the position (elevation and azimuth) of solar system objects — planets, the Sun and the Moon — as seen from the user's location at a given time.
 - Stars are not covered by Horizons; their positions are computed locally from catalog RA/Dec values.
 - No API key is required. The response is JSON, with the ephemeris table as text between `$$SOE` and `$$EOE` markers, which we parse.
-
----
 
 ## Design Diagrams
 
@@ -207,10 +188,8 @@ All fields have getters methods, not listed in this section.
 #### Use Case: Explore Page
 ![Explore use case](images/explore_page.png)
 
-### Use Case: Get Ephemeris Data
+#### Use Case: Get Ephemeris Data
 ![Get Ephemeris use case](images/GetEphemerisUML.png)
-
----
 
 ## How to Run
 
@@ -227,8 +206,6 @@ All fields have getters methods, not listed in this section.
 
 ### Running the tests
 Right-click `src/test/java`, and then click **Run 'All Tests'**
-
----
 
 ## Notes
 
