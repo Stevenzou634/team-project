@@ -26,6 +26,9 @@ public class SavedQueriesView extends JPanel {
     private final JTextArea details = new JTextArea();
     private final JLabel message = new JLabel();
 
+    /** Removes the currently selected observation. */
+    private final JButton removeButton = new JButton("Remove Selected");
+
     private boolean updating;
 
     /**
@@ -60,7 +63,19 @@ public class SavedQueriesView extends JPanel {
         split.setResizeWeight(0.4);
 
         add(split, BorderLayout.CENTER);
-        add(message, BorderLayout.SOUTH);
+
+        // NEW: Bottom panel containing the message and Remove button.
+        JPanel bottom = new JPanel(new BorderLayout());
+        bottom.add(message, BorderLayout.CENTER);
+        bottom.add(removeButton, BorderLayout.EAST);
+        add(bottom, BorderLayout.SOUTH);
+
+        // NEW: Remove the selected observation.
+        removeButton.addActionListener(event -> {
+            if (removeButton.isEnabled() && !updating) {
+                savedQueriesController.remove(results.getSelectedIndex());
+            }
+        });
 
         back.addActionListener(event -> {
             viewModel.clear();
@@ -68,6 +83,8 @@ public class SavedQueriesView extends JPanel {
         });
 
         results.addListSelectionListener(event -> {
+            updateRemoveButton();
+
             if (!updating && !event.getValueIsAdjusting()
                     && results.getSelectedIndex() >= 0) {
                 savedQueriesController.select(results.getSelectedIndex());
@@ -82,15 +99,18 @@ public class SavedQueriesView extends JPanel {
      * Sets the controller for the saved queries use case.
      * @param savedQueriesController The controller of the saved queries use case.
      */
-    public void setSavedQueriesController(SavedQueriesController savedQueriesController) {
+    public void setSavedQueriesController(
+            SavedQueriesController savedQueriesController) {
         this.savedQueriesController = savedQueriesController;
+        updateRemoveButton();
     }
 
     /**
      * Sets the controller used to switch between views.
      * @param viewSwitchController The navigation controller.
      */
-    public void setViewSwitchController(ViewSwitchController viewSwitchController) {
+    public void setViewSwitchController(
+            ViewSwitchController viewSwitchController) {
         this.viewSwitchController = viewSwitchController;
     }
 
@@ -120,5 +140,15 @@ public class SavedQueriesView extends JPanel {
         finally {
             updating = false;
         }
+
+        updateRemoveButton();
+    }
+
+    /**
+     * Enables removal only when a saved observation is selected.
+     */
+    private void updateRemoveButton() {
+        removeButton.setEnabled(!updating && savedQueriesController != null
+                && results.getSelectedIndex() >= 0);
     }
 }

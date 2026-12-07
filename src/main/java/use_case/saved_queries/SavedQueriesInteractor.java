@@ -96,4 +96,23 @@ public class SavedQueriesInteractor implements SavedQueriesInputBoundary {
 
         execute();
     }
+
+    /**
+     * Removes the selected observation and presents the updated list.
+     * @param index The index of the observation to remove.
+     */
+    @Override
+    public void remove(final int index) {
+        try {
+            dataAccess.removeQueryForCurrentUser(index);
+        } catch (IndexOutOfBoundsException ex) {
+            presenter.presentError("Select a saved observation to remove.");
+            return;
+        } catch (IllegalStateException | UncheckedIOException ex) {
+            presenter.presentError("Could not remove observation.");
+            return;
+        }
+
+        execute();
+    }
 }

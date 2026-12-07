@@ -49,4 +49,13 @@ public class User {
     public void removeQuery(EphemerisData result) {
         savedQueries.remove(result);
     }
+
+    /**
+     * Removes the saved observation at the specified index.
+     * @param index The index of the observation to remove.
+     * @throws IndexOutOfBoundsException If the index is invalid.
+     */
+    public void removeQuery(final int index) {
+        savedQueries.remove(index);
+    }
 }

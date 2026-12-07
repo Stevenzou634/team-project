@@ -26,4 +26,13 @@ public interface SavedQueriesDataAccessInterface {
      * @param result The observation to save.
      */
     void saveQueryForCurrentUser(EphemerisData result);
+
+    /**
+     * Removes an observation from the current account and updates storage.
+     * @param index The index of the saved observation to remove.
+     * @throws IndexOutOfBoundsException If the index is invalid.
+     * @throws IllegalStateException If no matching account is logged in.
+     * @throws java.io.UncheckedIOException If reading or writing fails.
+     */
+    void removeQueryForCurrentUser(int index);
 }
