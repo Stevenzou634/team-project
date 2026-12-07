@@ -194,4 +194,29 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
 
         user.saveQuery(result);
     }
+
+    /**
+     * Removes the selected observation from the current account and its CSV.
+     * @param index The index of the observation to remove.
+     * @throws IndexOutOfBoundsException If the index is invalid.
+     * @throws IllegalStateException If no matching account is logged in.
+     * @throws UncheckedIOException If reading or writing observations fails.
+     */
+    @Override
+    public void removeQueryForCurrentUser(final int index) {
+        final User user = loadSavedUser(currentUsername);
+
+        final List<EphemerisData> updated =
+                new ArrayList<>(user.getSavedQueries());
+
+        updated.remove(index);
+
+        try {
+            savedQueryDAO.write(currentUsername, updated);
+        } catch (IOException ex) {
+            throw new UncheckedIOException("Unable to remove query.", ex);
+        }
+
+        user.removeQuery(index);
+    }
 }

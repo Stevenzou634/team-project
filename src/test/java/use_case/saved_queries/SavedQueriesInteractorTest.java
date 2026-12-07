@@ -130,6 +130,89 @@ class SavedQueriesInteractorTest {
         runSaveFailureTest();
     }
 
+    @Test
+    void removeObservationTest() {
+        userRepository.results.add(sirius);
+        userRepository.results.add(jupiter);
+        final boolean[] listCalled = {false};
+        SavedQueriesOutputBoundary presenter = new FailOnUnexpectedPresenter() {
+            @Override
+            public void presentList(final SavedQueriesOutputData data) {
+                assertEquals(1, data.getResults().size());
+                assertEquals("Jupiter", data.getResults().get(0).getName());
+                assertObservations(data);
+                assertEquals(-1, data.getSelectedIndex());
+                listCalled[0] = true;
+            }
+        };
+
+        new SavedQueriesInteractor(userRepository, presenter).remove(0);
+        assertTrue(listCalled[0]);
+        assertEquals(List.of(jupiter), userRepository.results);
+    }
+
+    @Test
+    void removeLastObservationTest() {
+        userRepository.results.add(sirius);
+        final boolean[] listCalled = {false};
+        SavedQueriesOutputBoundary presenter = new FailOnUnexpectedPresenter() {
+            @Override
+            public void presentList(final SavedQueriesOutputData data) {
+                assertTrue(data.getResults().isEmpty());
+                assertEquals(-1, data.getSelectedIndex());
+                listCalled[0] = true;
+            }
+        };
+
+        new SavedQueriesInteractor(userRepository, presenter).remove(0);
+        assertTrue(listCalled[0]);
+        assertTrue(userRepository.results.isEmpty());
+    }
+
+    @Test
+    void removeInvalidIndexTest() {
+        userRepository.results.add(sirius);
+        runRemoveFailureTest(-1, "Select a saved observation to remove.");
+        runRemoveFailureTest(1, "Select a saved observation to remove.");
+    }
+
+    @Test
+    void removeFailureTest() {
+        userRepository.results.add(sirius);
+        userRepository.writeFailure = true;
+        runRemoveFailureTest(0, "Could not remove observation.");
+    }
+
+    @Test
+    void removeWithoutLoginTest() {
+        userRepository.results.add(sirius);
+        userRepository.username = null;
+        runRemoveFailureTest(0, "Could not remove observation.");
+    }
+
+    /**
+     * Checks that a failed removal preserves the original observations.
+     * @param index The index to remove.
+     * @param expectedMessage The expected error message.
+     */
+    private void runRemoveFailureTest(final int index,
+                                      final String expectedMessage) {
+        final List<EphemerisData> before =
+                new ArrayList<>(userRepository.results);
+        final boolean[] errorCalled = {false};
+        SavedQueriesOutputBoundary presenter = new FailOnUnexpectedPresenter() {
+            @Override
+            public void presentError(final String message) {
+                assertEquals(expectedMessage, message);
+                errorCalled[0] = true;
+            }
+        };
+
+        new SavedQueriesInteractor(userRepository, presenter).remove(index);
+        assertTrue(errorCalled[0]);
+        assertEquals(before, userRepository.results);
+    }
+
     /**
      * Checks that a failed saving operation presents an error.
      */
@@ -276,6 +359,17 @@ class SavedQueriesInteractorTest {
             }
 
             results.add(result);
+        }
+
+        @Override
+        public void removeQueryForCurrentUser(final int index) {
+            if (username == null) {
+                throw new IllegalStateException("No logged-in account.");
+            }
+            if (writeFailure) {
+                throw new UncheckedIOException(new IOException("Write failed."));
+            }
+            results.remove(index);
         }
     }
 

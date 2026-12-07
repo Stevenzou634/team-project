@@ -21,4 +21,10 @@ public interface SavedQueriesInputBoundary {
      */
     void save(String name, int time, float longitude,
               float latitude, float azimuth, float altitude);
+
+    /**
+     * Removes the selected saved observation and presents the updated list.
+     * @param index The index of the saved observation to remove.
+     */
+    void remove(int index);
 }

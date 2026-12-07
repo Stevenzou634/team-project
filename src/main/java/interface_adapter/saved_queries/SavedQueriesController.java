@@ -40,4 +40,12 @@ public class SavedQueriesController {
         interactor.save(name, time, longitude,
                 latitude, azimuth, altitude);
     }
+
+    /**
+     * Passes a removal request to the saved queries use case.
+     * @param index The index of the observation to remove.
+     */
+    public void remove(final int index) {
+        interactor.remove(index);
+    }
 }
