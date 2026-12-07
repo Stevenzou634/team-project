@@ -196,7 +196,7 @@ All fields have getters methods, not listed in this section.
 ### Requirements
 - Java 27 (JDK)
 - IntelliJ IDEA (recommended) or any IDE with Maven support
-- An internet connection (the app uses the NASA JPL Horizons and Open-Meteo APIs; no API keys are needed)
+- An internet connection (the app uses the NASA JPL Horizons; no API keys are needed)
 
 ### Running the app
 1. Clone the repository to your IDE:
