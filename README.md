@@ -1,4 +1,4 @@
-# Azimuth - Discover, Track, Share & Explore 🔭
+# Azimuth - Discover, Track, Share & Explore
 
 ### Team Members
 - James Fu
