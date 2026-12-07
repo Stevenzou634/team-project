@@ -8,14 +8,24 @@ import use_case.get_ephemeris.GetEphemerisOutputData;
  */
 public class GetEphemerisPresenter implements GetEphemerisOutputBoundary {
 
+    /** The ephemeris view model. */
     private final GetEphemerisViewModel ephemerisViewModel;
 
-    public GetEphemerisPresenter(GetEphemerisViewModel ephemerisViewModel) {
-        this.ephemerisViewModel = ephemerisViewModel;
+    /**
+     * Creates a get ephemeris presenter instance.
+     * @param providedEphemerisViewModel the ephemeris view model
+     */
+    public GetEphemerisPresenter(final GetEphemerisViewModel
+            providedEphemerisViewModel) {
+        this.ephemerisViewModel = providedEphemerisViewModel;
     }
 
+    /**
+     * Prepare success view.
+     * @param response the response
+     */
     @Override
-    public void prepareSuccessView(GetEphemerisOutputData response) {
+    public void prepareSuccessView(final GetEphemerisOutputData response) {
         final GetEphemerisState state = ephemerisViewModel.getState();
 
         state.setEphemerisData(response.getEphemerisData());
@@ -24,8 +34,12 @@ public class GetEphemerisPresenter implements GetEphemerisOutputBoundary {
         ephemerisViewModel.notifyStateChanged();
     }
 
+    /**
+     * Prepare fail view.
+     * @param error the error
+     */
     @Override
-    public void prepareFailView(String error) {
+    public void prepareFailView(final String error) {
         final GetEphemerisState state = ephemerisViewModel.getState();
 
         state.setEphemerisError(error);

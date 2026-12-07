@@ -8,27 +8,32 @@ import java.util.Collections;
  * Represents the information displayed in the saved queries view.
  */
 public class SavedQueriesState {
+    /** The summaries. */
     private final List<String> summaries;
+    /** The selected index. */
     private final int selectedIndex;
+    /** The details. */
     private final String details;
+    /** The message. */
     private final String message;
 
     /**
      * Creates a SavedQueriesState with the given display information.
-     * @param summaries The summaries of the saved observations.
-     * @param selectedIndex The selected index, or -1 if nothing is selected.
-     * @param details The details of the selected observation.
-     * @param message The message displayed to the user.
+     * @param providedSummaries The summaries of the saved observations.
+     * @param providedSelectedIndex The selected index, or -1 if nothing is
+     * selected.
+     * @param providedDetails The details of the selected observation.
+     * @param providedMessage The message displayed to the user.
      */
-    public SavedQueriesState(List<String> summaries,
-                             int selectedIndex,
-                             String details,
-                             String message) {
+    public SavedQueriesState(final List<String> providedSummaries,
+                             final int providedSelectedIndex,
+                             final String providedDetails,
+                             final String providedMessage) {
         this.summaries = Collections.unmodifiableList(
-                new ArrayList<>(summaries));
-        this.selectedIndex = selectedIndex;
-        this.details = details;
-        this.message = message;
+                new ArrayList<>(providedSummaries));
+        this.selectedIndex = providedSelectedIndex;
+        this.details = providedDetails;
+        this.message = providedMessage;
     }
 
     /**
@@ -38,7 +43,6 @@ public class SavedQueriesState {
     public List<String> getSummaries() {
         return summaries;
     }
-
     /**
      * Gets the index of the selected observation.
      * @return The selected index, or -1 if nothing is selected.
@@ -46,7 +50,6 @@ public class SavedQueriesState {
     public int getSelectedIndex() {
         return selectedIndex;
     }
-
     /**
      * Gets the details of the selected observation.
      * @return The details displayed in the view.
@@ -54,7 +57,6 @@ public class SavedQueriesState {
     public String getDetails() {
         return details;
     }
-
     /**
      * Gets the message displayed to the user.
      * @return The current display message.

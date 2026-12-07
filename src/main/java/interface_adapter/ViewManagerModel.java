@@ -9,22 +9,38 @@ import java.util.List;
  */
 public class ViewManagerModel {
 
+    /** The listeners. */
     private final List<ViewManagerModelListener> listeners = new ArrayList<>();
 
+    /** The current view name. */
     private String currentViewName = "";
 
+    /**
+     * Returns the current view name.
+     * @return the current view name
+     */
     public String getCurrentViewName() {
         return this.currentViewName;
     }
-
-    public void setState(String currentViewName) {
-        this.currentViewName = currentViewName;
+    /**
+     * Updates the state.
+     * @param providedCurrentViewName the current view name
+     */
+    public void setState(final String providedCurrentViewName) {
+        this.currentViewName = providedCurrentViewName;
     }
 
-    public void addListener(ViewManagerModelListener listener) {
+    /**
+     * Adds the listener.
+     * @param listener the listener
+     */
+    public void addListener(final ViewManagerModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Notify view changed.
+     */
     public void notifyViewChanged() {
         for (ViewManagerModelListener listener : listeners) {
             listener.viewChanged();

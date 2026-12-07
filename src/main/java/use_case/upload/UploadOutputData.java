@@ -4,14 +4,15 @@ package use_case.upload;
  * Output Data for the Upload Use Case.
  */
 public class UploadOutputData {
+    /** The title. */
     private final String title;
 
     /**
      * Creates an UploadOutputData with given title.
-     * @param title The title of the uploaded photo.
+     * @param providedTitle The title of the uploaded photo.
      */
-    public UploadOutputData(String title) {
-        this.title = title;
+    public UploadOutputData(final String providedTitle) {
+        this.title = providedTitle;
     }
 
     /**

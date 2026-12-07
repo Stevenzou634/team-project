@@ -6,37 +6,57 @@ import interface_adapter.saved_queries.SavedQueriesController;
 import interface_adapter.saved_queries.SavedQueriesState;
 import interface_adapter.saved_queries.SavedQueriesViewModel;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
+import javax.swing.JTextArea;
+import javax.swing.ListSelectionModel;
+import java.awt.BorderLayout;
 
 /**
  * Displays the user's saved observations and allows the user
  * to select an observation to view its details.
  */
 public class SavedQueriesView extends JPanel {
+    /** List resize weight. */
+    private static final double LIST_RESIZE_WEIGHT = 0.4;
 
+
+    /** The view model. */
     private final SavedQueriesViewModel viewModel;
+    /** The saved queries controller. */
     private SavedQueriesController savedQueriesController;
+    /** The view switch controller. */
     private ViewSwitchController viewSwitchController;
 
+    /** The list model. */
     private final DefaultListModel<String> listModel =
             new DefaultListModel<>();
 
+    /** The results. */
     private final JList<String> results = new JList<>(listModel);
+    /** The details. */
     private final JTextArea details = new JTextArea();
+    /** The message. */
     private final JLabel message = new JLabel();
 
     /** Removes the currently selected observation. */
     private final JButton removeButton = new JButton("Remove Selected");
 
+    /** The updating. */
     private boolean updating;
 
     /**
      * Creates a SavedQueriesView with the given view model.
-     * @param viewModel The view model containing the display information.
+     * @param providedViewModel The view model containing the display
+     * information.
      */
-    public SavedQueriesView(SavedQueriesViewModel viewModel) {
-        this.viewModel = viewModel;
+    public SavedQueriesView(final SavedQueriesViewModel providedViewModel) {
+        this.viewModel = providedViewModel;
 
         setLayout(new BorderLayout());
 
@@ -60,7 +80,7 @@ public class SavedQueriesView extends JPanel {
                 new JScrollPane(results),
                 new JScrollPane(details));
 
-        split.setResizeWeight(0.4);
+        split.setResizeWeight(LIST_RESIZE_WEIGHT);
 
         add(split, BorderLayout.CENTER);
 
@@ -78,7 +98,7 @@ public class SavedQueriesView extends JPanel {
         });
 
         back.addActionListener(event -> {
-            viewModel.clear();
+            providedViewModel.clear();
             viewSwitchController.switchTo(LoggedInViewModel.USER_VIEW_NAME);
         });
 
@@ -91,27 +111,28 @@ public class SavedQueriesView extends JPanel {
             }
         });
 
-        viewModel.addListener(this::stateChanged);
+        providedViewModel.addListener(this::stateChanged);
         stateChanged();
     }
 
     /**
      * Sets the controller for the saved queries use case.
-     * @param savedQueriesController The controller of the saved queries use case.
+     * @param providedSavedQueriesController The controller of the saved queries
+     * use case.
      */
     public void setSavedQueriesController(
-            SavedQueriesController savedQueriesController) {
-        this.savedQueriesController = savedQueriesController;
+            final SavedQueriesController providedSavedQueriesController) {
+        this.savedQueriesController = providedSavedQueriesController;
         updateRemoveButton();
     }
 
     /**
      * Sets the controller used to switch between views.
-     * @param viewSwitchController The navigation controller.
+     * @param providedViewSwitchController The navigation controller.
      */
     public void setViewSwitchController(
-            ViewSwitchController viewSwitchController) {
-        this.viewSwitchController = viewSwitchController;
+            final ViewSwitchController providedViewSwitchController) {
+        this.viewSwitchController = providedViewSwitchController;
     }
 
     /**
@@ -136,8 +157,7 @@ public class SavedQueriesView extends JPanel {
             details.setText(state.getDetails());
             details.setCaretPosition(0);
             message.setText(state.getMessage());
-        }
-        finally {
+        } finally {
             updating = false;
         }
 

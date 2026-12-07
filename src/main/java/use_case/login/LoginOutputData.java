@@ -5,14 +5,22 @@ package use_case.login;
  */
 public class LoginOutputData {
 
+    /** The username. */
     private final String username;
 
-    public LoginOutputData(String username) {
-        this.username = username;
+    /**
+     * Creates a login output data instance.
+     * @param providedUsername the username
+     */
+    public LoginOutputData(final String providedUsername) {
+        this.username = providedUsername;
     }
 
+    /**
+     * Returns the username.
+     * @return the username
+     */
     public String getUsername() {
         return username;
     }
-
 }

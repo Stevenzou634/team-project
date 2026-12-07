@@ -72,54 +72,84 @@ import view.search_dialog.MajorBodySearchView;
 import view.search_dialog.SearchView;
 import view.search_dialog.SmallBodySearchView;
 
-import interface_adapter.saved_queries.SavedQueriesController;
-import interface_adapter.saved_queries.SavedQueriesPresenter;
-import interface_adapter.saved_queries.SavedQueriesViewModel;
-import use_case.saved_queries.SavedQueriesInputBoundary;
-import use_case.saved_queries.SavedQueriesOutputBoundary;
-import use_case.saved_queries.SavedQueriesInteractor;
-import view.SavedQueriesView;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.WindowConstants;
+import java.awt.CardLayout;
+import java.awt.GridBagLayout;
 
 /**
- * Builds the application by creating and wiring together all views and use cases.
+ * Builds the application by creating and wiring together all views and use
+ * cases.
  */
 public class AppBuilder {
+    /** The card panel. */
     private final JPanel cardPanel = new JPanel();
+    /** The card layout. */
     private final CardLayout cardLayout = new CardLayout();
+    /** The user factory. */
     private final UserFactory userFactory = new UserFactory();
+    /** The view manager model. */
     private final ViewManagerModel viewManagerModel = new ViewManagerModel();
-    private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+    /** The view manager. */
+    private final ViewManager viewManager = new ViewManager(cardPanel,
+            cardLayout, viewManagerModel);
 
+    /** The user data access object. */
     private final FileUserDataAccessObject userDataAccessObject =
             new FileUserDataAccessObject("users.csv", userFactory);
+    /** The post data access object. */
     private final FilePostDataAccessObject postDataAccessObject =
             new FilePostDataAccessObject("uploads", "/explore/mock_posts.csv");
 
+    /** The login view model. */
     private LoginViewModel loginViewModel;
+    /** The login view. */
     private LoginView loginView;
+    /** The logged in view model. */
     private LoggedInViewModel loggedInViewModel;
+    /** The main view. */
     private MainView mainView;
+    /** The search view model. */
     private SearchViewModel searchViewModel;
+    /** The major body search view. */
     private MajorBodySearchView majorBodySearchView;
+    /** The small body search view. */
     private SmallBodySearchView smallBodySearchView;
+    /** The user view. */
     private UserView userView;
+    /** The signup view model. */
     private SignupViewModel signupViewModel;
+    /** The signup view. */
     private SignupView signupView;
+    /** The upload view model. */
     private UploadViewModel uploadViewModel;
+    /** The upload view. */
     private UploadView uploadView;
+    /** The explore view model. */
     private ExploreViewModel exploreViewModel;
+    /** The explore view. */
     private ExploreView exploreView;
+    /** The saved queries view model. */
     private SavedQueriesViewModel savedQueriesViewModel;
+    /** The saved queries view. */
     private SavedQueriesView savedQueriesView;
+    /** The get ephemeris view model. */
     private GetEphemerisViewModel getEphemerisViewModel;
 
+    /**
+     * Creates a app builder instance.
+     */
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
     }
 
+    /**
+     * Adds the login view.
+     * @return this app builder instance
+     */
     public AppBuilder addLoginView() {
         loginViewModel = new LoginViewModel();
         loginView = new LoginView(loginViewModel);
@@ -127,6 +157,10 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Adds the signup view.
+     * @return this app builder instance
+     */
     public AppBuilder addSignupView() {
         signupViewModel = new SignupViewModel();
         signupView = new SignupView(signupViewModel);
@@ -134,6 +168,10 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Adds the main view.
+     * @return this app builder instance
+     */
     public AppBuilder addMainView() {
         loggedInViewModel = new LoggedInViewModel();
         getEphemerisViewModel = new GetEphemerisViewModel();
@@ -145,7 +183,8 @@ public class AppBuilder {
     }
 
     /**
-     * Adds the user view. Must be called after addMainView(), since both share the LoggedInViewModel.
+     * Adds the user view. Must be called after addMainView(), since both share
+     * the LoggedInViewModel.
      * @return this builder
      */
     public AppBuilder addUserView() {
@@ -155,7 +194,8 @@ public class AppBuilder {
     }
 
     /**
-     * Adds the upload view. Must be called after addMainView(), since it reads the logged-in username.
+     * Adds the upload view. Must be called after addMainView(), since it reads
+     * the logged-in username.
      * @return This builder.
      */
     public AppBuilder addUploadView() {
@@ -191,11 +231,13 @@ public class AppBuilder {
     }
 
     /**
-     * Connects the navigation buttons (e.g. Sign up, User, Back) to the view manager.
+     * Connects the navigation buttons (e.g. Sign up, User, Back) to the view
+     * manager.
      * @return this builder
      */
     public AppBuilder addNavigation() {
-        final ViewSwitchController viewSwitchController = new ViewSwitchController(viewManagerModel);
+        final ViewSwitchController viewSwitchController =
+                new ViewSwitchController(viewManagerModel);
         loginView.setViewSwitchController(viewSwitchController);
         mainView.setViewSwitchController(viewSwitchController);
         userView.setViewSwitchController(viewSwitchController);
@@ -205,10 +247,15 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Adds the dialog.
+     * @return this app builder instance
+     */
     public AppBuilder addDialog() {
         final DialogViewModel dialogViewModel = new DialogViewModel();
         new DialogView(cardPanel, dialogViewModel);
-        final DialogController dialogController = new DialogController(searchViewModel, dialogViewModel);
+        final DialogController dialogController = new DialogController(
+                searchViewModel, dialogViewModel);
         mainView.setDialogController(dialogController);
         signupView.setDialogController(dialogController);
         uploadView.setDialogController(dialogController);
@@ -216,63 +263,102 @@ public class AppBuilder {
         return this;
     }
 
+    /**
+     * Adds the search dialog.
+     * @return this app builder instance
+     */
     public AppBuilder addSearchDialog() {
         searchViewModel = new SearchViewModel();
-        SearchDialogController searchDialogController = new SearchDialogController(
+        SearchDialogController searchDialogController =
+                new SearchDialogController(
             searchViewModel, new BodySelectionController(loggedInViewModel));
-        new SearchView(searchViewModel, searchDialogController, majorBodySearchView, smallBodySearchView);
+        new SearchView(searchViewModel, searchDialogController,
+                majorBodySearchView, smallBodySearchView);
         return this;
     }
 
+    /**
+     * Adds the search use case.
+     * @return this app builder instance
+     */
     public AppBuilder addSearchUseCase() {
         SearchPresenter searchPresenter = new SearchPresenter(searchViewModel);
         SearchController searchController = new SearchController(
-            new SearchInteractor(new HorizonsSearchGateway(new HorizonsCall()), searchPresenter),
+            new SearchInteractor(new HorizonsSearchGateway(new HorizonsCall()),
+                    searchPresenter),
             searchViewModel);
         smallBodySearchView.setSearchController(searchController);
         majorBodySearchView.setSearchController(searchController);
         return this;
     }
 
+    /**
+     * Adds the major body search view.
+     * @return this app builder instance
+     */
     public AppBuilder addMajorBodySearchView() {
         majorBodySearchView = new MajorBodySearchView();
         return this;
     }
 
+    /**
+     * Adds the small body search view.
+     * @return this app builder instance
+     */
     public AppBuilder addSmallBodySearchView() {
         smallBodySearchView = new SmallBodySearchView();
         return this;
     }
 
+    /**
+     * Adds the login use case.
+     * @return this app builder instance
+     */
     public AppBuilder addLoginUseCase() {
         final LoginOutputBoundary loginOutputBoundary =
-                new LoginPresenter(viewManagerModel, loggedInViewModel, loginViewModel);
+                new LoginPresenter(viewManagerModel, loggedInViewModel,
+                        loginViewModel);
         final LoginInputBoundary loginInteractor =
                 new LoginInteractor(userDataAccessObject, loginOutputBoundary);
 
-        final LoginController loginController = new LoginController(loginInteractor);
+        final LoginController loginController = new LoginController(
+                loginInteractor);
         loginView.setLoginController(loginController);
         return this;
     }
 
+    /**
+     * Adds the signup use case.
+     * @return this app builder instance
+     */
     public AppBuilder addSignupUseCase() {
         final SignupOutputBoundary signupOutputBoundary =
-                new SignupPresenter(viewManagerModel, signupViewModel, loginViewModel);
+                new SignupPresenter(viewManagerModel, signupViewModel,
+                        loginViewModel);
         final SignupInputBoundary signupInteractor =
-                new SignupInteractor(userDataAccessObject, signupOutputBoundary, userFactory);
+                new SignupInteractor(userDataAccessObject,
+                        signupOutputBoundary, userFactory);
 
-        final SignupController signupController = new SignupController(signupInteractor);
+        final SignupController signupController = new SignupController(
+                signupInteractor);
         signupView.setSignupController(signupController);
         return this;
     }
 
+    /**
+     * Adds the logout use case.
+     * @return this app builder instance
+     */
     public AppBuilder addLogoutUseCase() {
         final LogoutOutputBoundary logoutOutputBoundary =
-                new LogoutPresenter(viewManagerModel, loggedInViewModel, loginViewModel);
+                new LogoutPresenter(viewManagerModel, loggedInViewModel,
+                        loginViewModel);
         final LogoutInputBoundary logoutInteractor =
-                new LogoutInteractor(userDataAccessObject, logoutOutputBoundary);
+                new LogoutInteractor(userDataAccessObject,
+                        logoutOutputBoundary);
 
-        final LogoutController logoutController = new LogoutController(logoutInteractor);
+        final LogoutController logoutController = new LogoutController(
+                logoutInteractor);
         userView.setLogoutController(logoutController);
         return this;
     }
@@ -282,26 +368,32 @@ public class AppBuilder {
      * @return This builder.
      */
     public AppBuilder addUploadUseCase() {
-        final UploadOutputBoundary uploadOutputBoundary = new UploadPresenter(uploadViewModel);
+        final UploadOutputBoundary uploadOutputBoundary = new UploadPresenter(
+                uploadViewModel);
         final UploadInputBoundary uploadInteractor =
-                new UploadInteractor(postDataAccessObject, uploadOutputBoundary);
+                new UploadInteractor(postDataAccessObject,
+                        uploadOutputBoundary);
 
-        final UploadController uploadController = new UploadController(uploadInteractor);
+        final UploadController uploadController = new UploadController(
+                uploadInteractor);
         uploadView.setUploadController(uploadController);
         return this;
     }
 
     /**
-     * Adds the Explore Use Case. Must be called after addMainView() and addExploreView().
+     * Adds the Explore Use Case. Must be called after addMainView() and
+     * addExploreView().
      * @return This builder.
      */
     public AppBuilder addExploreUseCase() {
         final ExploreOutputBoundary exploreOutputBoundary =
                 new ExplorePresenter(viewManagerModel, exploreViewModel);
         final ExploreInputBoundary exploreInteractor =
-                new ExploreInteractor(postDataAccessObject, exploreOutputBoundary);
+                new ExploreInteractor(postDataAccessObject,
+                        exploreOutputBoundary);
 
-        final ExploreController exploreController = new ExploreController(exploreInteractor);
+        final ExploreController exploreController = new ExploreController(
+                exploreInteractor);
         mainView.setExploreController(exploreController);
         return this;
     }
@@ -332,15 +424,20 @@ public class AppBuilder {
     }
 
     /**
-     * Adds the Get Ephemeris use case. Must be called after addGetEphemerisView().
+     * Adds the Get Ephemeris use case. Must be called after
+     * addGetEphemerisView().
      * @return this builder
      */
     public AppBuilder addGetEphemerisUseCase() {
         final HorizonsCall horizonsCall = new HorizonsCall();
-        final CelestialPositionDataAccessInterface dataAccess = new HorizonsEphemerisDataAccessObject(horizonsCall);
-        final GetEphemerisOutputBoundary outputBoundary = new GetEphemerisPresenter(getEphemerisViewModel);
-        final GetEphemerisInputBoundary interactor = new GetEphemerisInteractor(dataAccess, outputBoundary);
-        final GetEphemerisController controller = new GetEphemerisController(interactor);
+        final CelestialPositionDataAccessInterface dataAccess =
+                new HorizonsEphemerisDataAccessObject(horizonsCall);
+        final GetEphemerisOutputBoundary outputBoundary =
+                new GetEphemerisPresenter(getEphemerisViewModel);
+        final GetEphemerisInputBoundary interactor = new GetEphemerisInteractor(
+                dataAccess, outputBoundary);
+        final GetEphemerisController controller = new GetEphemerisController(
+                interactor);
 
         mainView.setGetEphemerisController(controller);
 
@@ -350,13 +447,19 @@ public class AppBuilder {
     /**
      * Wraps a view so it keeps its natural size and stays centered
      * when the window is resized, instead of stretching across the screen.
+     * @param view the view
+     * @return the resulting j panel
      */
-    private static JPanel centered(JComponent view) {
+    private static JPanel centered(final JComponent view) {
         final JPanel wrapper = new JPanel(new GridBagLayout());
         wrapper.add(view);
         return wrapper;
     }
 
+    /**
+     * Build.
+     * @return the constructed application
+     */
     public JFrame build() {
         final JFrame application = new JFrame("Azimuth");
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

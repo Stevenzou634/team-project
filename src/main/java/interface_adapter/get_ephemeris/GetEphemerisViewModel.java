@@ -8,15 +8,25 @@ import java.util.List;
  */
 public class GetEphemerisViewModel {
 
+    /** The state. */
     private GetEphemerisState state = new GetEphemerisState();
-    private final List<GetEphemerisViewModelListener> listeners = new ArrayList<>();
+    /** The listeners. */
+    private final List<GetEphemerisViewModelListener> listeners =
+            new ArrayList<>();
 
+    /**
+     * Returns the state.
+     * @return the state
+     */
     public GetEphemerisState getState() {
         return state;
     }
-
-    public void setState(GetEphemerisState state) {
-        this.state = state;
+    /**
+     * Updates the state.
+     * @param providedState the state
+     */
+    public void setState(final GetEphemerisState providedState) {
+        this.state = providedState;
     }
 
     /**
@@ -32,7 +42,8 @@ public class GetEphemerisViewModel {
      * Adds a listener to the View Model.
      * @param listener the listener to add
      */
-    public void addViewModelListener(GetEphemerisViewModelListener listener) {
+    public void addViewModelListener(final GetEphemerisViewModelListener
+            listener) {
         listeners.add(listener);
     }
 }

@@ -15,18 +15,21 @@ import java.util.List;
  * in the saved queries view.
  */
 public class SavedQueriesPresenter implements SavedQueriesOutputBoundary {
+    /** The view model. */
     private final SavedQueriesViewModel viewModel;
+    /** The view manager model. */
     private final ViewManagerModel viewManagerModel;
 
     /**
      * Creates a SavedQueriesPresenter with the given view models.
-     * @param viewModel The view model of the saved queries view.
-     * @param viewManagerModel The model used to switch between views.
+     * @param providedViewModel The view model of the saved queries view.
+     * @param providedViewManagerModel The model used to switch between views.
      */
-    public SavedQueriesPresenter(SavedQueriesViewModel viewModel,
-                                 ViewManagerModel viewManagerModel) {
-        this.viewModel = viewModel;
-        this.viewManagerModel = viewManagerModel;
+    public SavedQueriesPresenter(final SavedQueriesViewModel providedViewModel,
+                                 final ViewManagerModel
+                                         providedViewManagerModel) {
+        this.viewModel = providedViewModel;
+        this.viewManagerModel = providedViewManagerModel;
     }
 
     /**
@@ -34,7 +37,7 @@ public class SavedQueriesPresenter implements SavedQueriesOutputBoundary {
      * @param data The output data containing the saved observations.
      */
     @Override
-    public void presentList(SavedQueriesOutputData data) {
+    public void presentList(final SavedQueriesOutputData data) {
         updateState(data);
         viewManagerModel.setState(SavedQueriesViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
@@ -45,7 +48,7 @@ public class SavedQueriesPresenter implements SavedQueriesOutputBoundary {
      * @param data The output data containing the selected observation index.
      */
     @Override
-    public void presentSelection(SavedQueriesOutputData data) {
+    public void presentSelection(final SavedQueriesOutputData data) {
         updateState(data);
     }
 
@@ -54,7 +57,7 @@ public class SavedQueriesPresenter implements SavedQueriesOutputBoundary {
      * @param message The error message to be displayed.
      */
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         viewModel.setState(new SavedQueriesState(
                 Collections.emptyList(), -1, "", message));
 
@@ -67,7 +70,7 @@ public class SavedQueriesPresenter implements SavedQueriesOutputBoundary {
      * and message to be displayed.
      * @param data The output data of the saved queries use case.
      */
-    private void updateState(SavedQueriesOutputData data) {
+    private void updateState(final SavedQueriesOutputData data) {
         List<String> summaries = new ArrayList<>();
 
         for (ObservationData result : data.getResults()) {
@@ -93,7 +96,7 @@ public class SavedQueriesPresenter implements SavedQueriesOutputBoundary {
      * @param data The observation to be displayed.
      * @return The name, time, observation location, azimuth and altitude.
      */
-    private String createDetails(ObservationData data) {
+    private String createDetails(final ObservationData data) {
         return "Object: " + data.getName()
                 + "\nTime (UTC): " + Instant.ofEpochSecond(data.getTime())
                 + "\nLongitude: " + data.getLongitude()

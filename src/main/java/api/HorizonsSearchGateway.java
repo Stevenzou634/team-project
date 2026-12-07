@@ -9,40 +9,59 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-/** Adapts the Horizons body-search API to the body-code search use-case port. */
+/**
+ * Adapts the Horizons body-search API to the body-code search use-case port.
+ */
 public class HorizonsSearchGateway implements SearchGateway {
+    /** The horizons call. */
     private final HorizonsCallBoundary horizonsCall;
 
-    /** Creates the gateway with a Horizons API boundary implementation. */
-    public HorizonsSearchGateway(HorizonsCallBoundary horizonsCall) {
-        this.horizonsCall = Objects.requireNonNull(horizonsCall, "horizonsCall must not be null");
+    /** Creates the gateway with a Horizons API boundary implementation.
+     * @param providedHorizonsCall the horizons call
+     */
+    public HorizonsSearchGateway(final HorizonsCallBoundary
+            providedHorizonsCall) {
+        this.horizonsCall = Objects.requireNonNull(providedHorizonsCall,
+                "horizonsCall must not be null");
     }
 
-    /** Executes a Horizons search and converts its response into use-case output data. */
+    /**
+     * Executes a Horizons search and converts its response into use-case output
+     * data.
+     */
     @Override
-    public SearchOutputData search(SearchInputData inputData) {
+    public SearchOutputData search(final SearchInputData inputData) {
         Objects.requireNonNull(inputData, "inputData must not be null");
         String response = horizonsCall.getBodySearch(createCommand(inputData));
         if (response == null || response.isBlank()) {
-            throw new IllegalStateException("Horizons body search returned an empty response.");
+            throw new IllegalStateException(
+                    "Horizons body search returned an empty response.");
         }
-        return HorizonsSearchResultParser.parse(response, inputData.isMajorBody(), getFilterCodes(inputData));
+        return HorizonsSearchResultParser.parse(response,
+                inputData.isMajorBody(), getFilterCodes(inputData));
     }
 
-    /** Builds a Horizons command from the search input's body mode and filters. */
-    private static String createCommand(SearchInputData inputData) {
+    /** Builds a Horizons command from the search input's body mode and filters.
+     * @param inputData the input data
+     * @return the created command
+     */
+    private static String createCommand(final SearchInputData inputData) {
         if (inputData.isMajorBody()) {
             return "MB";
         }
-
         return inputData.getFilters().stream()
                 .map(filter -> parameterCode(filter.parameter()) + " "
-                        + comparisonOperator(filter.comparisonType()) + " " + filter.value())
+                        + comparisonOperator(filter.comparisonType()) + " "
+                                + filter.value())
                 .collect(Collectors.joining("; "));
     }
 
-    /** Maps a domain filter parameter to its Horizons query token. */
-    private static String parameterCode(SearchInputData.FilterParameter parameter) {
+    /** Maps a domain filter parameter to its Horizons query token.
+     * @param parameter the parameter
+     * @return the resulting string
+     */
+    private static String parameterCode(final SearchInputData
+            .FilterParameter parameter) {
         return switch (parameter) {
             case SEMI_MAJOR_AXIS -> "A";
             case ECCENTRICITY -> "EC";
@@ -53,8 +72,12 @@ public class HorizonsSearchGateway implements SearchGateway {
         };
     }
 
-    /** Maps a domain comparison to the Horizons command operator. */
-    private static String comparisonOperator(SearchInputData.ComparisonTypes comparisonType) {
+    /** Maps a domain comparison to the Horizons command operator.
+     * @param comparisonType the comparison type
+     * @return the resulting string
+     */
+    private static String comparisonOperator(final SearchInputData
+            .ComparisonTypes comparisonType) {
         return switch (comparisonType) {
             case LESS_THAN -> "<";
             case GREATER_THAN -> ">";
@@ -63,8 +86,14 @@ public class HorizonsSearchGateway implements SearchGateway {
         };
     }
 
-    /** Returns each requested output parameter once, preserving its first-use order. */
-    private static List<String> getFilterCodes(SearchInputData inputData) {
+    /**
+     * Returns each requested output parameter once, preserving its first-use
+     * order.
+     * @param inputData the input data
+     * @return the filter codes
+     */
+    private static List<String> getFilterCodes(
+            final SearchInputData inputData) {
         LinkedHashSet<String> codes = inputData.getFilters().stream()
                 .map(filter -> parameterCode(filter.parameter()))
                 .collect(Collectors.toCollection(LinkedHashSet::new));

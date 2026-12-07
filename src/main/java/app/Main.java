@@ -1,17 +1,33 @@
 package app;
 
-import javax.swing.*;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.UIManager;
 import javax.swing.plaf.FontUIResource;
-import java.awt.*;
+import java.awt.Dimension;
+import java.awt.Font;
 import java.util.Locale;
 
-public class Main {
+public final class Main {
+    /** Prevents instantiation of this utility class. */
+    private Main() {
+    }
+
+    /** The font size. */
     private static final int FONT_SIZE = 18;
-    private static final Dimension DEFAULT_WINDOW_SIZE = new Dimension(900, 650);
+    /** The default window size. */
+    private static final Dimension DEFAULT_WINDOW_SIZE = new Dimension(900,
+            650);
+    /** The min window size. */
     private static final Dimension MIN_WINDOW_SIZE = new Dimension(800, 450);
 
-    public static void main(String[] args) {
-        // Use English for built-in Swing text (e.g. dialog titles and "OK" buttons),
+    /**
+     * Main.
+     * @param args the args
+     */
+    public static void main(final String[] args) {
+        // Use English for built-in Swing text (e.g. dialog titles and "OK"
+        // buttons),
         // so the app looks the same regardless of the computer's language.
         Locale.setDefault(Locale.ENGLISH);
         JComponent.setDefaultLocale(Locale.ENGLISH);
@@ -48,10 +64,12 @@ public class Main {
     }
 
     /**
-     * Sets the default font for all Swing components, so text is readable on large screens.
+     * Sets the default font for all Swing components, so text is readable on
+     * large screens.
      * Must be called before any component is created.
+     * @param font the font
      */
-    private static void setDefaultFont(FontUIResource font) {
+    private static void setDefaultFont(final FontUIResource font) {
         final String[] keys = {
             "Label.font", "Button.font", "TextField.font", "PasswordField.font",
             "TextArea.font", "ComboBox.font", "List.font", "Table.font",

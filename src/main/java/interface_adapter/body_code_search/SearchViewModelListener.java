@@ -4,5 +4,5 @@ package interface_adapter.body_code_search;
 public interface SearchViewModelListener {
 
     /** Refreshes the search view from its view model. */
-    public void stateChanged();
+    void stateChanged();
 }

@@ -10,19 +10,21 @@ import java.util.List;
  * Retrieves and selects saved observations of the current user.
  */
 public class SavedQueriesInteractor implements SavedQueriesInputBoundary {
+    /** The data access. */
     private final SavedQueriesDataAccessInterface dataAccess;
+    /** The presenter. */
     private final SavedQueriesOutputBoundary presenter;
 
     /**
      * Creates a SavedQueriesInteractor.
-     * @param dataAccess The data access interface for saved queries.
-     * @param presenter The output boundary of the use case.
+     * @param providedDataAccess The data access interface for saved queries.
+     * @param providedPresenter The output boundary of the use case.
      */
     public SavedQueriesInteractor(
-            SavedQueriesDataAccessInterface dataAccess,
-            SavedQueriesOutputBoundary presenter) {
-        this.dataAccess = dataAccess;
-        this.presenter = presenter;
+            final SavedQueriesDataAccessInterface providedDataAccess,
+            final SavedQueriesOutputBoundary providedPresenter) {
+        this.dataAccess = providedDataAccess;
+        this.presenter = providedPresenter;
     }
 
     /**
@@ -38,7 +40,7 @@ public class SavedQueriesInteractor implements SavedQueriesInputBoundary {
      * @param index The index of the selected observation.
      */
     @Override
-    public void select(int index) {
+    public void select(final int index) {
         load(index);
     }
 
@@ -46,20 +48,20 @@ public class SavedQueriesInteractor implements SavedQueriesInputBoundary {
      * Retrieves and presents the saved observations.
      * @param index The selected index, or -1 for no selection.
      */
-    private void load(int index) {
+    private void load(final int index) {
         final List<EphemerisData> results;
 
         try {
             String username = dataAccess.getCurrentUsername();
             results = dataAccess.getSavedQueries(username);
-        }
-        catch (IllegalStateException | UncheckedIOException ex) {
+        } catch (IllegalStateException | UncheckedIOException ex) {
             presenter.presentError("Could not load saved queries.");
             return;
         }
 
         // Convert entities into the values needed by the presenter.
-        List<SavedQueriesOutputData.ObservationData> observations = new ArrayList<>();
+        List<SavedQueriesOutputData.ObservationData> observations =
+                new ArrayList<>();
         for (EphemerisData result : results) {
             List<Float> location = result.getObservationLocation();
             List<Float> position = result.getObservedObjectLocation();
@@ -72,8 +74,7 @@ public class SavedQueriesInteractor implements SavedQueriesInputBoundary {
         if (index >= 0 && index < observations.size()) {
             presenter.presentSelection(
                     new SavedQueriesOutputData(observations, index));
-        }
-        else {
+        } else {
             presenter.presentList(
                     new SavedQueriesOutputData(observations, -1));
         }
@@ -83,13 +84,13 @@ public class SavedQueriesInteractor implements SavedQueriesInputBoundary {
      * Saves the selected observation and opens the updated list.
      */
     @Override
-    public void save(String name, int time, float longitude,
-                     float latitude, float azimuth, float altitude) {
+    public void save(final String name, final int time, final float longitude,
+                     final float latitude, final float azimuth,
+                             final float altitude) {
         try {
             dataAccess.saveQueryForCurrentUser(new EphemerisData(
                     name, time, longitude, latitude, azimuth, altitude));
-        }
-        catch (IllegalStateException | UncheckedIOException ex) {
+        } catch (IllegalStateException | UncheckedIOException ex) {
             presenter.presentError("Could not save observation.");
             return;
         }

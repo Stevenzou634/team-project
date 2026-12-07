@@ -7,10 +7,16 @@ import use_case.logout.LogoutInputBoundary;
  */
 public class LogoutController {
 
+    /** The logout use case interactor. */
     private final LogoutInputBoundary logoutUseCaseInteractor;
 
-    public LogoutController(LogoutInputBoundary logoutUseCaseInteractor) {
-        this.logoutUseCaseInteractor = logoutUseCaseInteractor;
+    /**
+     * Creates a logout controller instance.
+     * @param providedLogoutUseCaseInteractor the logout use case interactor
+     */
+    public LogoutController(final LogoutInputBoundary
+            providedLogoutUseCaseInteractor) {
+        this.logoutUseCaseInteractor = providedLogoutUseCaseInteractor;
     }
 
     /**

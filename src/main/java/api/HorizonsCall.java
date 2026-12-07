@@ -11,12 +11,21 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 public class HorizonsCall implements HorizonsCallBoundary {
-    private static final String API_URL = "https://ssd.jpl.nasa.gov/api/horizons.api";
+    /** The api url. */
+    private static final String API_URL =
+            "https://ssd.jpl.nasa.gov/api/horizons.api";
+    /** The result. */
     private static final String RESULT = "result";
+    /** The command. */
     private static final String COMMAND = "COMMAND";
 
+    /**
+     * Returns the body search.
+     * @param command the command
+     * @return the body search
+     */
     @Override
-    public String getBodySearch(String command) {
+    public String getBodySearch(final String command) {
         final OkHttpClient client = new OkHttpClient();
         final HttpUrl url = HttpUrl.parse(API_URL).newBuilder()
                 .addQueryParameter(COMMAND, "'" + command + "'")
@@ -30,12 +39,14 @@ public class HorizonsCall implements HorizonsCallBoundary {
             if (!response.isSuccessful() || response.body() == null) {
                 return "";
             }
-
-            final JSONObject responseBody = new JSONObject(response.body().string());
-            final String version = responseBody.getJSONObject("signature").optString("version", "");
+            final JSONObject responseBody = new JSONObject(response.body()
+                    .string());
+            final String version = responseBody.getJSONObject("signature")
+                    .optString("version", "");
 
             if (!version.isEmpty() && responseBody.has(RESULT)) {
-                return responseBody.getString(RESULT); // .replaceAll("(?m)\\h+$", "");
+                return responseBody.getString(
+                        RESULT); // .replaceAll("(?m)\\h+$", "");
             }
         } catch (IOException | JSONException event) {
             throw new RuntimeException(event);
@@ -44,10 +55,19 @@ public class HorizonsCall implements HorizonsCallBoundary {
         return "";
     }
 
+    /**
+     * Returns the ephemeris data.
+     * @param command the command
+     * @param startTime the start time
+     * @param endTime the end time
+     * @param longitude the longitude
+     * @param latitude the latitude
+     * @return the ephemeris data
+     */
     @Override
-    public String getEphemerisData(String command, String startTime,
-                                   String endTime, String longitude,
-                                   String latitude) {
+    public String getEphemerisData(final String command, final String startTime,
+                                   final String endTime, final String longitude,
+                                   final String latitude) {
 
         OkHttpClient client = new OkHttpClient();
 
@@ -86,8 +106,7 @@ public class HorizonsCall implements HorizonsCallBoundary {
             }
 
             return result;
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             throw new RuntimeException("Error retrieving ephemeris data.", e);
         }
     }

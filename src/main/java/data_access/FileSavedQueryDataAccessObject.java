@@ -15,14 +15,28 @@ import java.util.List;
  * Stores and retrieves saved observations using CSV files.
  */
 public class FileSavedQueryDataAccessObject {
+    /** Observation column count. */
+    private static final int OBSERVATION_COLUMN_COUNT = 6;
+
+    /** Latitude column. */
+    private static final int LATITUDE_COLUMN = 3;
+
+    /** Azimuth column. */
+    private static final int AZIMUTH_COLUMN = 4;
+
+    /** Altitude column. */
+    private static final int ALTITUDE_COLUMN = 5;
+
+    /** The directory. */
     private final Path directory;
 
     /**
      * Creates a FileSavedQueryDataAccessObject with the given directory.
-     * @param directory The directory where saved observations are stored.
+     * @param providedDirectory The directory where saved observations are
+     * stored.
      */
-    public FileSavedQueryDataAccessObject(Path directory) {
-        this.directory = directory;
+    public FileSavedQueryDataAccessObject(final Path providedDirectory) {
+        this.directory = providedDirectory;
     }
 
     /**
@@ -31,18 +45,17 @@ public class FileSavedQueryDataAccessObject {
      * @return The list of saved observations.
      * @throws IOException If the saved observations cannot be read.
      */
-    public List<EphemerisData> read(String username) throws IOException {
+    public List<EphemerisData> read(final String username) throws IOException {
         List<EphemerisData> results = new ArrayList<>();
         Path file = getFile(username);
 
         if (Files.notExists(file)) {
             return results;
         }
-
         for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
             String[] row = line.split(",", -1);
 
-            if (row.length != 6) {
+            if (row.length != OBSERVATION_COLUMN_COUNT) {
                 throw new IOException("Invalid saved observation.");
             }
 
@@ -51,11 +64,10 @@ public class FileSavedQueryDataAccessObject {
                         row[0],
                         Integer.parseInt(row[1]),
                         Float.parseFloat(row[2]),
-                        Float.parseFloat(row[3]),
-                        Float.parseFloat(row[4]),
-                        Float.parseFloat(row[5])));
-            }
-            catch (NumberFormatException ex) {
+                        Float.parseFloat(row[LATITUDE_COLUMN]),
+                        Float.parseFloat(row[AZIMUTH_COLUMN]),
+                        Float.parseFloat(row[ALTITUDE_COLUMN])));
+            } catch (NumberFormatException ex) {
                 throw new IOException("Invalid saved observation number.", ex);
             }
         }
@@ -69,7 +81,7 @@ public class FileSavedQueryDataAccessObject {
      * @param results The list of observations to be saved.
      * @throws IOException If the observations cannot be written.
      */
-    public void write(String username, List<EphemerisData> results)
+    public void write(final String username, final List<EphemerisData> results)
             throws IOException {
 
         List<String> lines = new ArrayList<>();
@@ -102,7 +114,7 @@ public class FileSavedQueryDataAccessObject {
      * @param username The username of the account.
      * @return The path of the user's saved observations file.
      */
-    private Path getFile(String username) {
+    private Path getFile(final String username) {
         return directory.resolve(username + ".csv");
     }
 }

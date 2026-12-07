@@ -36,9 +36,6 @@ public class HorizonsCallTest {
         Assertions.assertEquals(expected, actual);
     }
 
-    //TODO: Take a look back at this test before submitting. It gets outdated very easily and overall
-    // serves little purpose. Likely needs to be merged into Gateway tests.
-
     @Test
     void successEphemerisDataTest() {
         HorizonsCall horizonsAPICaller = new HorizonsCall();
