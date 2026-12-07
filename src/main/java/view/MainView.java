@@ -474,6 +474,15 @@ public class MainView extends JPanel implements LoggedInViewModelListener {
             addActionListener(event -> clampValue());
             addFocusListener(new java.awt.event.FocusAdapter() {
                 @Override
+                public void focusGained(java.awt.event.FocusEvent event) {
+                    final java.awt.event.FocusEvent.Cause cause = event.getCause();
+                    if (cause == java.awt.event.FocusEvent.Cause.TRAVERSAL_FORWARD
+                            || cause == java.awt.event.FocusEvent.Cause.TRAVERSAL_BACKWARD) {
+                        selectAll();
+                    }
+                }
+
+                @Override
                 public void focusLost(java.awt.event.FocusEvent event) {
                     clampValue();
                 }
