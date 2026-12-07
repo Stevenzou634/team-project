@@ -191,6 +191,9 @@ All fields have getters methods, not listed in this section.
 #### Use Case: Get Ephemeris Data
 ![Get Ephemeris use case](images/GetEphemerisUML.png)
 
+#### Use Case: Celestial Body Horizons Code Search
+![Body Code Search use case](images/body_code_search.png)
+
 ## How to Run
 
 ### Requirements
