@@ -39,7 +39,7 @@ Hobbyist star trackers face two primary challenges:
 - As an astrophotographer I want to be able to know which bodies will be bright enough for me to see during my session.
 
 
-- As an inexperienced stargazer, I want to know where to look into the sky to see a certain celestial object.
+- As an inexperienced stargazer, I want to know where to look in the sky to find a specific celestial object from a given location during a specified time period.
 
 
 - As a beginner astronomer, I want to learn basic information about the celestial objects I find so that I can better understand what I am observing.
@@ -123,7 +123,7 @@ Hobbyist star trackers face two primary challenges:
 | James Fu          | Search for available objects supported by NASA Horizons API and pass the selected object back to the ephemeris search. |
 | Laien Zou         | Sign up, log in, log out, upload photos and browse the Explore page                                                    |
 | Austin Zhang      | Save results and observing locations to the user page                                                                  |
-| Sachkeerat Chhina | Search for a celestial object's data using NASA Horizons API and convert it into EphemerisData Object                  |
+| Sachkeerat Chhina | Search for a celestial object's data using user input and NASA Horizons API and convert it into EphemerisData Object   |
 
 ---
 
