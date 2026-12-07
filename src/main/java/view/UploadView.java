@@ -1,12 +1,12 @@
 package view;
 
-import interface_adapter.ViewSwitchController;
-import interface_adapter.DialogController;
-import interface_adapter.logged_in.LoggedInViewModel;
-import interface_adapter.upload.UploadController;
-import interface_adapter.upload.UploadState;
-import interface_adapter.upload.UploadViewModel;
-import interface_adapter.upload.UploadViewModelListener;
+import interfaceadapter.ViewSwitchController;
+import interfaceadapter.DialogController;
+import interfaceadapter.loggedin.LoggedInViewModel;
+import interfaceadapter.upload.UploadController;
+import interfaceadapter.upload.UploadState;
+import interfaceadapter.upload.UploadViewModel;
+import interfaceadapter.upload.UploadViewModelListener;
 
 import javax.imageio.ImageIO;
 import javax.swing.BoxLayout;

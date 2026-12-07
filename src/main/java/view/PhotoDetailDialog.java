@@ -1,7 +1,7 @@
 package view;
 
-import interface_adapter.explore.ExploreState;
-import interface_adapter.explore.ExploreViewModel;
+import interfaceadapter.explore.ExploreState;
+import interfaceadapter.explore.ExploreViewModel;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;

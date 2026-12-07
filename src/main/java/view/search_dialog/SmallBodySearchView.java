@@ -1,10 +1,10 @@
 package view.search_dialog;
 
-import interface_adapter.body_code_search.SearchController;
-import interface_adapter.body_code_search.SearchState;
-import interface_adapter.body_code_search.SmallBodySearchViewModel;
-import use_case.body_code_search.BodySearchStrategy;
-import use_case.body_code_search.SearchInputData;
+import interfaceadapter.bodycodesearch.SearchController;
+import interfaceadapter.bodycodesearch.SearchState;
+import interfaceadapter.bodycodesearch.SmallBodySearchViewModel;
+import usecase.bodycodesearch.BodySearchStrategy;
+import usecase.bodycodesearch.SearchInputData;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;

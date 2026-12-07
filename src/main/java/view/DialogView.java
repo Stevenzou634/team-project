@@ -1,7 +1,7 @@
 package view;
 
-import interface_adapter.DialogViewModel;
-import interface_adapter.DialogViewModelListener;
+import interfaceadapter.DialogViewModel;
+import interfaceadapter.DialogViewModelListener;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;

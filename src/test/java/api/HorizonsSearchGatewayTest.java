@@ -1,8 +1,8 @@
 package api;
 
 import org.junit.jupiter.api.Test;
-import use_case.body_code_search.SearchInputData;
-import use_case.body_code_search.SearchOutputData;
+import usecase.bodycodesearch.SearchInputData;
+import usecase.bodycodesearch.SearchOutputData;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
