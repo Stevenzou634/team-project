@@ -202,17 +202,6 @@ A registered user and the results they have saved.
 - Stars are not covered by Horizons; their positions are computed locally from catalog RA/Dec values.
 - No API key is required. The response is JSON, with the ephemeris table as text between `$$SOE` and `$$EOE` markers, which we parse.
 
-
-### Open-Meteo Weather Forecast API
-
-**Documentation:** https://open-meteo.com/en/docs
-
-**How it is used in the program:**
-- Gets the hourly forecast (cloud cover, precipitation probability, humidity, temperature, wind speed) for the user's location and viewing time, up to 16 days ahead.
-- Used to judge whether conditions are good enough for astrophotography.
-- No API key is required for non-commercial use.
-
-
 ---
 
 ## Design Diagrams
