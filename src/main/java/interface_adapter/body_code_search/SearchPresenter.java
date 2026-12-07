@@ -19,6 +19,7 @@ public class SearchPresenter implements SearchOutputBoundary {
 	public void presentSearchResults(SearchOutputData outputData) {
 		SwingUtilities.invokeLater(() -> {
 			searchViewModel.setSearchOutputData(outputData);
+			searchViewModel.setState(searchViewModel.getState().resultsReady());
 			searchViewModel.notifyStateChanged();
 		});
 	}

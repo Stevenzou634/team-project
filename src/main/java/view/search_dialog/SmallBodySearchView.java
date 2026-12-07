@@ -1,6 +1,9 @@
 package view.search_dialog;
 
 import interface_adapter.body_code_search.SearchController;
+import interface_adapter.body_code_search.SearchState;
+import interface_adapter.body_code_search.SmallBodySearchViewModel;
+import use_case.body_code_search.BodySearchStrategy;
 import use_case.body_code_search.SearchInputData;
 
 import javax.swing.*;
@@ -9,10 +12,11 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 
 /** View for constructing and submitting small-body filter searches. */
-public class SmallBodySearchView extends JPanel {
+public class SmallBodySearchView extends JPanel implements BodySearchStrategy {
 	private final JPanel filterRows = new JPanel();
 	private final List<FilterRow> rows = new ArrayList<>();
 	private final JButton addFilterButton = new JButton("Add filter");
@@ -84,7 +88,16 @@ public class SmallBodySearchView extends JPanel {
 		}
 	}
 
-	private void submitSearch() {
+	public SearchState.SearchModes getSearchMode() {
+		return SearchState.SearchModes.SMALL_BODY;
+	}
+
+	public String getViewName() {
+		return SmallBodySearchViewModel.VIEW_NAME;
+	}
+
+	@Override
+	public Optional<SearchInputData> buildInputData() {
 		validationMessage.setText(" ");
 		SearchInputData.SearchInputDataBuilder builder = new SearchInputData.SearchInputDataBuilder(false);
 		boolean valid = true;
@@ -100,19 +113,26 @@ public class SmallBodySearchView extends JPanel {
 
 		if (!valid) {
 			validationMessage.setText("Enter a non-negative finite number for each highlighted filter.");
+			return Optional.empty();
+		}
+		return Optional.of(builder.build());
+	}
+
+	private void submitSearch() {
+		Optional<SearchInputData> inputData = buildInputData();
+		if (inputData.isEmpty()) {
 			return;
 		}
 		if (searchController == null) {
 			throw new IllegalStateException("SearchController has not been set");
 		}
 
-		SearchInputData inputData = builder.build();
 		searchButton.setEnabled(false);
 		validationMessage.setText("Searching...");
 		new SwingWorker<Void, Void>() {
 			@Override
 			protected Void doInBackground() {
-				searchController.execute(inputData);
+				searchController.execute(inputData.get());
 				return null;
 			}
 

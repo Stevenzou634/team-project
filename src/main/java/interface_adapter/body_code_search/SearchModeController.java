@@ -15,7 +15,12 @@ public class SearchModeController {
     public void selectMode(SearchState.SearchModes searchMode) {
         Objects.requireNonNull(searchMode, "searchMode must not be null");
         SearchState currentState = searchViewModel.getState();
-        searchViewModel.setState(new SearchState(searchMode, currentState.getIsDisplayed()));
+        if (!currentState.getIsDisplayed()) {
+            searchViewModel.setState(new SearchState(searchMode, SearchState.Lifecycle.HIDDEN));
+        }
+        else {
+            searchViewModel.setState(currentState.selectMode(searchMode));
+        }
         searchViewModel.notifyStateChanged();
     }
 }
