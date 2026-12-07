@@ -196,9 +196,14 @@ All fields have getters methods, not listed in this section.
 
 ### UML Class Diagram
 
-![UML Class Diagram](images/entities.png)
+#### Entities
+![Entities](images/entities.png)
 
-### Sequence Diagrams
+#### Use Case: Upload Photo
+![Upload use case](images/upload_photo.png)
+
+#### Use Case: Explore Page
+![Explore use case](images/explore_page.png)
 
 ---
 
