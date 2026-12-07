@@ -24,13 +24,13 @@ Hobbyist star trackers face two primary challenges:
 
 ## User Stories
 
-- As a prepared astrophotographer, I want to know whether a certain celestial body will be visible at a location at time and save/note it down for later.
+- As an inexperienced stargazer, I want to know where to look in the sky to find a specific celestial object from a given location during a specified time period.
+
+
+- As a prepared astrophotographer, I want to be able to note and keep a record of all the viewing sessions I have done and planned.
 
 
 - As an astrophotographer I want to be able to know which celestial bodies fit the orbital parameters I am seeking.
-
-
-- As an inexperienced stargazer, I want to know where to look in the sky to find a specific celestial object from a given location during a specified time period.
 
 
 - As a social media astrophotographer, I want to be able to share and explore the photos I and others have taken.
