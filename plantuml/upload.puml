@@ -1,0 +1,134 @@
+@startuml upload
+title Use Case 7: Upload Photo
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 50
+skinparam ranksep 60
+hide empty members
+
+package view {
+  class UploadView {
+    - uploadViewModel: UploadViewModel
+    - loggedInViewModel: LoggedInViewModel
+    - preview: ImagePreview
+    - uploadController: UploadController
+    --
+    + stateChanged(): void
+    + setUploadController(c: UploadController): void
+    - chooseImage(): void
+    - showPreview(file: File): void
+  }
+}
+
+package interface_adapter {
+  class UploadController {
+    - uploadInteractor: UploadInputBoundary
+    --
+    + execute(username: String, imagePath: String, title: String, celestialObject: String, dateTaken: String): void
+  }
+  class UploadPresenter {
+    - uploadViewModel: UploadViewModel
+    --
+    + prepareSuccessView(outputData: UploadOutputData): void
+    + prepareFailView(errorMessage: String): void
+  }
+  class UploadViewModel {
+    + VIEW_NAME: String = "upload"
+    - state: UploadState
+    --
+    + getState(): UploadState
+    + setState(state: UploadState): void
+    + addListener(l: UploadViewModelListener): void
+    + notifyStateChanged(): void
+  }
+  class UploadState {
+    - imagePath: String
+    - title: String
+    - celestialObject: String
+    - dateTaken: String
+    - error: String
+    - successMessage: String
+    --
+    + getters / setters
+  }
+}
+
+package use_case {
+  interface UploadInputBoundary {
+    + execute(inputData: UploadInputData): void
+  }
+  class UploadInputData {
+    - username: String
+    - imagePath: String
+    - title: String
+    - celestialObject: String
+    - dateTaken: String
+    --
+    ~ getters
+  }
+  class UploadInteractor {
+    - postDataAccessObject: UploadDataAccessInterface
+    - uploadPresenter: UploadOutputBoundary
+    - clock: Clock
+    --
+    + execute(inputData: UploadInputData): void
+    - isSupportedImage(path: String): boolean
+  }
+  interface UploadOutputBoundary {
+    + prepareSuccessView(outputData: UploadOutputData): void
+    + prepareFailView(errorMessage: String): void
+  }
+  class UploadOutputData {
+    - title: String
+    --
+    + getTitle(): String
+  }
+  interface UploadDataAccessInterface {
+    + save(post: Post): void
+  }
+}
+
+package entity {
+  class Post {
+    - title: String
+    - username: String
+    - celestialObject: String
+    - dateTaken: LocalDate
+    - imagePath: String
+    --
+    + getTitle(): String
+    + getUsername(): String
+    + getCelestialObject(): String
+    + getDateTaken(): LocalDate
+    + getImagePath(): String
+  }
+}
+
+package data_access {
+  class FilePostDataAccessObject {
+    - uploadFolder: Path
+    - csvFile: Path
+    - mockPostsResource: String
+    --
+    + save(post: Post): void
+    + getAllPosts(): List<Post>
+    - readMockPosts(): List<Post>
+  }
+}
+
+' ---------- Relationships ----------
+UploadView -down-> UploadController
+UploadView -down-> UploadViewModel : listens to
+UploadPresenter -left-> UploadViewModel : updates
+UploadViewModel *-down-> UploadState
+UploadController -down-> UploadInputBoundary
+UploadController .down.> UploadInputData : creates
+UploadPresenter .down.|> UploadOutputBoundary
+UploadInteractor .up.|> UploadInputBoundary
+UploadInteractor -up-> UploadOutputBoundary
+UploadInteractor .right.> UploadOutputData : creates
+UploadInteractor -down-> UploadDataAccessInterface
+UploadInteractor .down.> Post : creates
+FilePostDataAccessObject .up.|> UploadDataAccessInterface
+@enduml

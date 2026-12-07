@@ -1,0 +1,134 @@
+@startuml explore
+title Use Case 8: Explore Page
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 50
+skinparam ranksep 60
+hide empty members
+
+package view {
+  class ExploreView {
+    - exploreViewModel: ExploreViewModel
+    - dialogController: DialogController
+    --
+    + stateChanged(): void
+    - createUserSection(section: UserSection): JPanel
+    - createPhotoCard(photo: Photo): JPanel
+  }
+  class MainView {
+    - exploreController: ExploreController
+    --
+    + setExploreController(c: ExploreController): void
+  }
+}
+
+package interface_adapter {
+  class ExploreController {
+    - exploreInteractor: ExploreInputBoundary
+    --
+    + execute(): void
+  }
+  class ExplorePresenter {
+    - exploreViewModel: ExploreViewModel
+    - viewManagerModel: ViewManagerModel
+    --
+    + prepareSuccessView(outputData: ExploreOutputData): void
+    + prepareFailView(errorMessage: String): void
+  }
+  class ExploreViewModel {
+    + VIEW_NAME: String = "explore"
+    - state: ExploreState
+    --
+    + getState(): ExploreState
+    + setState(state: ExploreState): void
+    + addListener(l: ExploreViewModelListener): void
+    + notifyStateChanged(): void
+  }
+  class ExploreState {
+    - sections: List<UserSection>
+    - message: String
+    --
+    + getSections(): List<UserSection>
+    + setSections(sections: List<UserSection>): void
+    + getMessage(): String
+    + setMessage(message: String): void
+  }
+}
+
+package use_case {
+  interface ExploreInputBoundary {
+    + execute(): void
+  }
+  class ExploreInteractor {
+    - postDataAccessObject: ExploreDataAccessInterface
+    - explorePresenter: ExploreOutputBoundary
+    --
+    + execute(): void
+  }
+  interface ExploreOutputBoundary {
+    + prepareSuccessView(outputData: ExploreOutputData): void
+    + prepareFailView(errorMessage: String): void
+  }
+  class ExploreOutputData {
+    - photosByUser: Map<String, List<PhotoOutputData>>
+    --
+    + getUsernames(): List<String>
+    + getPhotos(username: String): List<PhotoOutputData>
+  }
+  class PhotoOutputData {
+    - title: String
+    - celestialObject: String
+    - dateTaken: String
+    - imagePath: String
+    --
+    + getters
+  }
+  interface ExploreDataAccessInterface {
+    + getAllPosts(): List<Post>
+  }
+}
+
+package entity {
+  class Post {
+    - title: String
+    - username: String
+    - celestialObject: String
+    - dateTaken: LocalDate
+    - imagePath: String
+    --
+    + getTitle(): String
+    + getUsername(): String
+    + getCelestialObject(): String
+    + getDateTaken(): LocalDate
+    + getImagePath(): String
+  }
+}
+
+package data_access {
+  class FilePostDataAccessObject {
+    - uploadFolder: Path
+    - csvFile: Path
+    - mockPostsResource: String
+    --
+    + save(post: Post): void
+    + getAllPosts(): List<Post>
+    - readMockPosts(): List<Post>
+  }
+}
+
+' ---------- Relationships ----------
+MainView -down-> ExploreController : Explore button
+ExploreView -down-> ExploreViewModel : listens to
+ExplorePresenter -left-> ExploreViewModel : updates
+ExploreViewModel *-down-> ExploreState
+ExploreController -down-> ExploreInputBoundary
+ExplorePresenter .down.|> ExploreOutputBoundary
+ExploreInteractor .up.|> ExploreInputBoundary
+ExploreInteractor -up-> ExploreOutputBoundary
+ExploreInteractor .right.> ExploreOutputData : creates
+ExploreOutputData *-down-> PhotoOutputData
+ExploreInteractor -down-> ExploreDataAccessInterface
+ExploreInteractor .down.> Post : reads
+FilePostDataAccessObject .up.|> ExploreDataAccessInterface
+@enduml

@@ -1,86 +1,71 @@
 @startuml entities
+title Entities
 skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 50
+skinparam ranksep 60
+hide empty members
 
-' Arrow convention (course slides):
-'   A <|-- B   : B extends A
-'   A --> B    : A uses B
-
-abstract class QueryObject <<abstract>> {
-  - observerLocation: ObserverLocation
-  - observerTime: ZonedDateTime
-  + getObserverLocation(): ObserverLocation
-  + getObserverTime(): ZonedDateTime
+class UserFactory {
+  + create(username: String, password: String): User
 }
-
-class LocationQuery {
-  - minAltitude: double
-  + getMinAltitude(): double
+class User {
+  - username: String
+  - password: String
+  - savedQueries: List<EphemerisData>
+  --
+  + User(username: String, password: String)
+  + getUsername(): String
+  + getPassword(): String
+  + getSavedQueries(): List<EphemerisData>
+  + saveQuery(result: EphemerisData): void
+  + removeQuery(result: EphemerisData): void
+  + removeQuery(index: int): void
 }
-
-class ObjectQuery {
-  - celestialBody: String
-  + getCelestialBody(): String
+class EphemerisData {
+  - name: String
+  - time: int
+  - longitude: float
+  - latitude: float
+  - azimuth: float
+  - altitude: float
+  --
+  + EphemerisData(name: String, time: int, longitude: float, latitude: float, azimuth: float, altitude: float)
+  + getName(): String
+  + getTime(): int
+  + getObservationLocation(): List<Float>
+  + getObservedObjectLocation(): List<Float>
 }
-
+class Post {
+  - title: String
+  - username: String
+  - celestialObject: String
+  - dateTaken: LocalDate
+  - imagePath: String
+  --
+  + Post(title: String, username: String, celestialObject: String, dateTaken: LocalDate, imagePath: String)
+  + getTitle(): String
+  + getUsername(): String
+  + getCelestialObject(): String
+  + getDateTaken(): LocalDate
+  + getImagePath(): String
+}
 class ObserverLocation {
   - latitude: double
   - longitude: double
+  --
+  + ObserverLocation(latitude: double, longitude: double)
   + getLatitude(): double
   + getLongitude(): double
   + isValid(): boolean
 }
 
-class User {
-  - username: String
-  - password: String
-  - savedLocations: List<TrackedLocation>
-  + getUsername(): String
-  + getSavedLocations(): List<TrackedLocation>
-  + saveLocation(result: TrackedLocation): void
-  + removeLocation(result: TrackedLocation): void
-}
+' ---------- Relationships ----------
+UserFactory .right.> User : creates
+User "1" o-right-> "0..*" EphemerisData : savedQueries
 
-class TrackedLocation {
-  - location: ObserverLocation
-  - time: ZonedDateTime
-  - weather: Weather
-  - trackedObjects: List<TrackedObject>
-  + getLocation(): ObserverLocation
-  + getTime(): ZonedDateTime
-  + getWeather(): Weather
-  + getTrackedObjects(): List<TrackedObject>
-  + getVisibleObjects(minAltitude: double): List<TrackedObject>
-}
-
-class TrackedObject {
-  - objectName: String
-  - objectElevation: double
-  - objectAzimuth: double
-  + getObjectName(): String
-  + getObjectElevation(): double
-  + getObjectAzimuth(): double
-  + isVisible(minAltitude: double): boolean
-}
-
-class Weather {
-  - cloudCover: double
-  - precipitationProbability: double
-  - humidity: double
-  - temperature: double
-  - windSpeed: double
-  + getCloudCover(): double
-  + getPrecipitationProbability(): double
-  + getHumidity(): double
-  + getTemperature(): double
-  + getWindSpeed(): double
-}
-
-QueryObject <|-- LocationQuery
-QueryObject <|-- ObjectQuery
-
-QueryObject --> ObserverLocation
-User --> TrackedLocation
-TrackedLocation --> ObserverLocation
-TrackedLocation --> TrackedObject
-TrackedLocation --> Weather
+' ---------- Layout only (invisible) ----------
+UserFactory -[hidden]down- Post
+User -[hidden]down- ObserverLocation
 @enduml

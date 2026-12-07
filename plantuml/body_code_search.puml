@@ -1,0 +1,171 @@
+@startuml body_code_search
+skinparam classAttributeIconSize 0
+left to right direction
+
+' Arrow convention (course slides):
+ '   A <|-- B   : B extends A
+ '   A --> B    : A uses B
+
+package "view" {
+class SearchView {
+  + stateChanged(): void
+}
+
+class MajorBodySearchView {
+  + buildInputData(): Optional<SearchInputData>
+}
+
+class SmallBodySearchView {
+  + buildInputData(): Optional<SearchInputData>
+}
+}
+
+package "interface_adapter" {
+class SearchController {
+  + execute(inputData: SearchInputData): void
+}
+
+class SearchDialogController {
+  + selectMode(mode: SearchModes): void
+  + closeDialog(): void
+}
+
+class SearchPresenter {
+  + presentSearchResults(outputData: SearchOutputData): void
+}
+
+class SearchViewModel {
+  + getState(): SearchState
+  + getSearchOutputData(): SearchOutputData
+  + notifyStateChanged(): void
+}
+
+class SearchState {
+  + getSearchMode(): SearchModes
+  + getLifecycle(): Lifecycle
+}
+
+interface SearchViewModelListener {
+  + stateChanged(): void
+}
+
+enum "SearchState.SearchModes" as SearchModes {
+  MAJOR_BODY
+  SMALL_BODY
+}
+
+enum "SearchState.Lifecycle" as Lifecycle {
+  HIDDEN
+  SEARCHING
+  RESULTS_READY
+  CONFIRMING
+  SEARCH_FAILED
+}
+}
+
+package "use_case" {
+interface BodySearchStrategy {
+  + buildInputData(): Optional<SearchInputData>
+}
+
+interface SearchInputBoundary {
+  + execute(inputData: SearchInputData): void
+}
+
+interface SearchOutputBoundary {
+  + presentSearchResults(outputData: SearchOutputData): void
+}
+
+interface SearchGateway {
+  + search(inputData: SearchInputData): SearchOutputData
+}
+
+class SearchInteractor {
+  + execute(inputData: SearchInputData): void
+}
+
+class SearchInputData {
+  - isMajorBody: boolean
+  - filters: List<Filter>
+  + isMajorBody(): boolean
+  + getFilters(): List<Filter>
+}
+
+class "SearchInputData.Filter" as Filter <<record>> {
+  + parameter: FilterParameter
+  + comparisonType: ComparisonTypes
+  + value: float
+}
+
+class SearchOutputData {
+  - columnLabels: List<String>
+  - rows: List<List<String>>
+  + getColumnLabels(): List<String>
+  + getRows(): List<List<String>>
+  + hasResults(): boolean
+}
+
+enum "SearchInputData.FilterParameter" as FilterParameter {
+  SEMI_MAJOR_AXIS
+  ECCENTRICITY
+  INCLINATION
+  PERIHELION_DISTANCE
+  APHELION_DISTANCE
+  ORBITAL_PERIOD
+}
+
+enum "SearchInputData.ComparisonTypes" as ComparisonTypes {
+  LESS_THAN
+  GREATER_THAN
+  NOT_EQUAL
+  EQUAL
+}
+}
+
+package "api" {
+class HorizonsSearchGateway {
+  + search(inputData: SearchInputData): SearchOutputData
+}
+
+interface HorizonsCallBoundary {
+  + getBodySearch(command: String): String
+}
+
+class HorizonsCall {
+  + getBodySearch(command: String): String
+}
+}
+
+' View and presentation relationships
+SearchView ..|> SearchViewModelListener
+SearchView --> SearchViewModel
+SearchView --> SearchDialogController
+SearchView o--> MajorBodySearchView
+SearchView o--> SmallBodySearchView
+MajorBodySearchView ..|> BodySearchStrategy
+SmallBodySearchView ..|> BodySearchStrategy
+MajorBodySearchView --> SearchController
+SmallBodySearchView --> SearchController
+SearchDialogController --> SearchViewModel
+SearchViewModel *--> SearchState
+SearchViewModel o--> SearchOutputData
+SearchViewModel o--> "0..*" SearchViewModelListener
+
+' Request, use-case, gateway, and response flow
+SearchInputBoundary <|.. SearchInteractor
+SearchController --> SearchInputBoundary
+SearchInteractor --> SearchGateway
+SearchInteractor --> SearchOutputBoundary
+SearchInteractor ..> SearchInputData
+SearchPresenter ..|> SearchOutputBoundary
+SearchPresenter --> SearchViewModel
+SearchGateway <|.. HorizonsSearchGateway
+HorizonsSearchGateway --> HorizonsCallBoundary
+HorizonsCallBoundary <|.. HorizonsCall
+SearchInputData *--> "0..*" Filter
+Filter --> FilterParameter
+Filter --> ComparisonTypes
+SearchState --> SearchModes
+SearchState --> Lifecycle
+
+@enduml
