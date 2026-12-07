@@ -8,7 +8,7 @@ import java.util.Locale;
 public class Main {
     private static final int FONT_SIZE = 18;
     private static final Dimension DEFAULT_WINDOW_SIZE = new Dimension(900, 650);
-    private static final Dimension MIN_WINDOW_SIZE = new Dimension(600, 450);
+    private static final Dimension MIN_WINDOW_SIZE = new Dimension(800, 450);
 
     public static void main(String[] args) {
         // Use English for built-in Swing text (e.g. dialog titles and "OK" buttons),
