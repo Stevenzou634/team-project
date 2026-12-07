@@ -1,10 +1,10 @@
 package view;
 
-import interface_adapter.ViewSwitchController;
-import interface_adapter.logged_in.LoggedInViewModel;
-import interface_adapter.saved_queries.SavedQueriesController;
-import interface_adapter.saved_queries.SavedQueriesState;
-import interface_adapter.saved_queries.SavedQueriesViewModel;
+import interfaceadapter.ViewSwitchController;
+import interfaceadapter.loggedin.LoggedInViewModel;
+import interfaceadapter.savedqueries.SavedQueriesController;
+import interfaceadapter.savedqueries.SavedQueriesState;
+import interfaceadapter.savedqueries.SavedQueriesViewModel;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;

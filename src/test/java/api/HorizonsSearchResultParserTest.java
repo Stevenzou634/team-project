@@ -7,7 +7,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import use_case.body_code_search.SearchOutputData;
+import usecase.bodycodesearch.SearchOutputData;
 
 class HorizonsSearchResultParserTest {
 

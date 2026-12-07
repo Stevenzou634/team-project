@@ -1,6 +1,6 @@
 package api;
 
-import use_case.body_code_search.SearchOutputData;
+import usecase.bodycodesearch.SearchOutputData;
 
 import org.json.JSONException;
 import org.json.JSONObject;

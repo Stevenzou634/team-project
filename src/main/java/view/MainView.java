@@ -1,16 +1,16 @@
 package view;
 
-import interface_adapter.DialogController;
-import interface_adapter.ViewSwitchController;
-import interface_adapter.get_ephemeris.GetEphemerisController;
-import interface_adapter.get_ephemeris.GetEphemerisState;
-import interface_adapter.get_ephemeris.GetEphemerisViewModel;
-import interface_adapter.explore.ExploreController;
-import interface_adapter.logged_in.LoggedInState;
-import interface_adapter.logged_in.LoggedInViewModel;
-import interface_adapter.logged_in.LoggedInViewModelListener;
-import interface_adapter.upload.UploadViewModel;
-import interface_adapter.saved_queries.SavedQueriesController;
+import interfaceadapter.DialogController;
+import interfaceadapter.ViewSwitchController;
+import interfaceadapter.getephemeris.GetEphemerisController;
+import interfaceadapter.getephemeris.GetEphemerisState;
+import interfaceadapter.getephemeris.GetEphemerisViewModel;
+import interfaceadapter.explore.ExploreController;
+import interfaceadapter.loggedin.LoggedInState;
+import interfaceadapter.loggedin.LoggedInViewModel;
+import interfaceadapter.loggedin.LoggedInViewModelListener;
+import interfaceadapter.upload.UploadViewModel;
+import interfaceadapter.savedqueries.SavedQueriesController;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;

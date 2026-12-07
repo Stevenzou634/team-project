@@ -1,8 +1,8 @@
 package api;
 
-import use_case.body_code_search.SearchGateway;
-import use_case.body_code_search.SearchInputData;
-import use_case.body_code_search.SearchOutputData;
+import usecase.bodycodesearch.SearchGateway;
+import usecase.bodycodesearch.SearchInputData;
+import usecase.bodycodesearch.SearchOutputData;
 
 import java.util.LinkedHashSet;
 import java.util.List;

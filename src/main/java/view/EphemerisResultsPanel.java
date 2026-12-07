@@ -1,8 +1,8 @@
 package view;
 
 import entity.EphemerisData;
-import interface_adapter.logged_in.LoggedInViewModel;
-import interface_adapter.saved_queries.SavedQueriesController;
+import interfaceadapter.loggedin.LoggedInViewModel;
+import interfaceadapter.savedqueries.SavedQueriesController;
 
 import javax.swing.AbstractCellEditor;
 import javax.swing.JButton;

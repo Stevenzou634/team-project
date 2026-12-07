@@ -1,11 +1,11 @@
 package view;
 
-import interface_adapter.ViewSwitchController;
-import interface_adapter.DialogController;
-import interface_adapter.explore.ExploreState;
-import interface_adapter.explore.ExploreViewModel;
-import interface_adapter.explore.ExploreViewModelListener;
-import interface_adapter.logged_in.LoggedInViewModel;
+import interfaceadapter.ViewSwitchController;
+import interfaceadapter.DialogController;
+import interfaceadapter.explore.ExploreState;
+import interfaceadapter.explore.ExploreViewModel;
+import interfaceadapter.explore.ExploreViewModelListener;
+import interfaceadapter.loggedin.LoggedInViewModel;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;

@@ -1,8 +1,8 @@
 package view;
 
-import interface_adapter.ViewManagerModel;
+import interfaceadapter.ViewManagerModel;
 
-import interface_adapter.ViewManagerModelListener;
+import interfaceadapter.ViewManagerModelListener;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
 

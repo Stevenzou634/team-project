@@ -1,12 +1,12 @@
 package view;
 
-import interface_adapter.ViewSwitchController;
-import interface_adapter.logged_in.LoggedInState;
-import interface_adapter.logged_in.LoggedInViewModel;
-import interface_adapter.logged_in.LoggedInViewModelListener;
-import interface_adapter.logout.LogoutController;
+import interfaceadapter.ViewSwitchController;
+import interfaceadapter.loggedin.LoggedInState;
+import interfaceadapter.loggedin.LoggedInViewModel;
+import interfaceadapter.loggedin.LoggedInViewModelListener;
+import interfaceadapter.logout.LogoutController;
 
-import interface_adapter.saved_queries.SavedQueriesController;
+import interfaceadapter.savedqueries.SavedQueriesController;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
