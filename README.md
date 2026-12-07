@@ -217,7 +217,7 @@ A registered user and the results they have saved.
 ## How to Run
 
 ### Requirements
-- Java 11 or later (JDK)
+- Java 27 (JDK)
 - IntelliJ IDEA (recommended) or any IDE with Maven support
 - An internet connection (the app uses the NASA JPL Horizons and Open-Meteo APIs; no API keys are needed)
 
