@@ -12,14 +12,14 @@
 
 Hobbyist star trackers face two primary challenges:
 1. The existence of the earth’s curvature means that the visibility and location of certain celestial objects require tools to predict.
-2. Weather conditions heavily impact the ability of precision tools to get a clean picture of these objects.
+2. While social media tags exist, astrophotography remains constrained to official governmental agencies or niche internet forums.
 
 
    As such, this app seeks to accomplish two primary tasks:
 
--  Allow hobbyists to see which celestial objects will be visible from which parts of a planet from certain points in time.
+-  Allow hobbyists to see which celestial objects will be visible from which parts of a planet from certain points in time and allow them to plan their viewings in advance.
 
--  Allow hobbyists to see weather forecasts and historical climate data at those locations at those times in order to make informed decisions as to whether they are likely able to get a clean picture.
+-  Allow astrophotographers to share and check out photos taken by themselves and others.
 
 
 ## User Stories
