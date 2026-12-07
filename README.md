@@ -206,6 +206,9 @@ All fields have getters methods, not listed in this section.
 #### Use Case: Explore Page
 ![Explore use case](images/explore_page.png)
 
+### Use Case: Get Ephemeris Data
+![Get Ephemeris use case](images/GetEphemerisUML.png)
+
 ---
 
 ## How to Run
