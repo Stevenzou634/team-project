@@ -191,6 +191,9 @@ All fields have getters methods, not listed in this section.
 #### Use Case: Celestial Body Horizons Code Search
 ![Body Code Search use case](images/body_code_search.png)
 
+#### Use Case: Saved Quries
+![Saved Queries use case](images/Saved_QuriesUML.png)
+
 ## How to Run
 
 ### Requirements
